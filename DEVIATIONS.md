@@ -23,3 +23,13 @@ confirmed, 9 had their anchor moved to the arrival the court record describes, 3
 (`pilot/audit_rerun.py`, 21 sets) is the main result; the 24-set and 27-set results become
 sensitivity analyses. Under the audited anchors, Ridgebury Alexandra Z, previously one of four
 convicted ships with AIS-off events, has none in its corrected window.
+
+## 7. Full check of the case list
+
+The 26 included cases not covered by the anchor audit were checked against the bulletin text and,
+where the bulletins were not held locally, DOJ releases. Two errors were found, neither affecting
+any analysed ship: the unnamed "Kompaniets case" is the Gannet Bulker case (same chief engineer,
+discharge and tip) and was a duplicate, now merged; and the unnamed "Aquarosa Shipping case" is
+the M/V Aquarosa, charged in 2011 (No. 11-CR-00652, D. Md.), so detected before 2012 and excluded.
+The case set is 51 ships, all named. Star Maia (2022) meets the rule but was not found in the AIS
+identity records under its name.
