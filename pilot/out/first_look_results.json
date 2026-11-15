@@ -1,0 +1,43 @@
+{
+ "n_sets": 27,
+ "n_controls": 270,
+ "aisoff_rate": {
+  "auc": 0.537,
+  "perm_p_two_sided": 0.1728,
+  "rate_ratio": 2.22,
+  "rate_ratio_ci95": [
+   0.28,
+   5.2
+  ],
+  "share_cases_any": 0.148,
+  "share_controls_any": 0.078,
+  "case_mean": 0.0795,
+  "control_mean": 0.0358
+ },
+ "aisoff_hours_share": {
+  "auc": 0.537,
+  "perm_p_two_sided": 0.1697,
+  "rate_ratio": 2.54,
+  "rate_ratio_ci95": [
+   0.13,
+   10.14
+  ],
+  "share_cases_any": 0.148,
+  "share_controls_any": 0.078,
+  "case_mean": 0.0069,
+  "control_mean": 0.0027
+ },
+ "loitering_rate": {
+  "auc": 0.524,
+  "perm_p_two_sided": 0.6972,
+  "rate_ratio": 0.59,
+  "rate_ratio_ci95": [
+   0.39,
+   0.82
+  ],
+  "share_cases_any": 0.815,
+  "share_controls_any": 0.774,
+  "case_mean": 1.3499,
+  "control_mean": 2.2995
+ }
+}
