@@ -129,6 +129,26 @@ class GFW:
                        "body": body}, f)
         return body
 
+    def post(self, path: str, params: list[tuple[str, str]], body: dict) -> dict:
+        """POST BASE+path with query params and a JSON body; cached and budgeted like get()."""
+        query = urllib.parse.urlencode(params, doseq=True)
+        url = f"{BASE}{path}?{query}"
+        payload = json.dumps(body, sort_keys=True)
+        key = hashlib.sha256((url + "|" + payload).encode()).hexdigest()
+        cpath = CACHE_DIR / key[:2] / f"{key}.json.gz"
+        if cpath.exists():
+            self.cache_hits += 1
+            with gzip.open(cpath, "rt") as f:
+                return json.load(f)["body"]
+        if self.cache_only:
+            raise RuntimeError(f"cache_only and not cached: {path}")
+        resp = self._fetch(url, data=payload.encode())
+        cpath.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(cpath, "wt") as f:
+            json.dump({"url": url, "post": body,
+                       "fetched_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "body": resp}, f)
+        return resp
+
     def get_all(self, path: str, params: list[tuple[str, str]], limit: int = 100,
                 max_pages: int = 50) -> list[dict]:
         """Page through an endpoint that uses limit/offset and returns 'entries'."""
@@ -167,17 +187,21 @@ class GFW:
         except ValueError:
             pass
 
-    def _fetch(self, url: str) -> dict:
+    def _fetch(self, url: str, data: bytes | None = None) -> dict:
         delay = 2.0
         for attempt in range(MAX_RETRIES + 1):
             self._check_budget()
             wait = MIN_INTERVAL_S - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
-            req = urllib.request.Request(url, headers={
+            headers = {
                 "Authorization": f"Bearer {_token()}",
                 "User-Agent": "TRACE research (non-commercial; github.com/a-student-for-life/TRACE)",
-            })
+            }
+            if data is not None:
+                headers["Content-Type"] = "application/json"
+            req = urllib.request.Request(url, data=data, headers=headers,
+                                         method="POST" if data is not None else "GET")
             self._last = time.monotonic()
             self.ledger.add(1)          # count every attempt that reaches the network
             self.network_calls += 1
