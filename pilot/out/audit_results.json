@@ -1,0 +1,178 @@
+{
+ "main": {
+  "n_sets": 21,
+  "n_controls": 210,
+  "aisoff_rate": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5323,
+   "rate_ratio": 1.96,
+   "rate_ratio_ci95": [
+    0.0,
+    5.19
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0658,
+   "control_mean": 0.0336
+  },
+  "aisoff_hours_share": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5375,
+   "rate_ratio": 2.14,
+   "rate_ratio_ci95": [
+    0.0,
+    11.66
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0081,
+   "control_mean": 0.0038
+  },
+  "loitering_rate": {
+   "auc": 0.51,
+   "perm_p_two_sided": 0.895,
+   "rate_ratio": 0.6,
+   "rate_ratio_ci95": [
+    0.4,
+    0.88
+   ],
+   "share_cases_any": 0.81,
+   "share_controls_any": 0.833,
+   "case_mean": 1.2331,
+   "control_mean": 2.0398
+  }
+ },
+ "sensitivity_close_calls": {
+  "n_sets": 22,
+  "n_controls": 220,
+  "aisoff_rate": {
+   "auc": 0.518,
+   "perm_p_two_sided": 0.625,
+   "rate_ratio": 1.64,
+   "rate_ratio_ci95": [
+    0.0,
+    4.24
+   ],
+   "share_cases_any": 0.136,
+   "share_controls_any": 0.1,
+   "case_mean": 0.0628,
+   "control_mean": 0.0384
+  },
+  "aisoff_hours_share": {
+   "auc": 0.518,
+   "perm_p_two_sided": 0.6289,
+   "rate_ratio": 1.48,
+   "rate_ratio_ci95": [
+    0.0,
+    6.78
+   ],
+   "share_cases_any": 0.136,
+   "share_controls_any": 0.1,
+   "case_mean": 0.0077,
+   "control_mean": 0.0052
+  },
+  "loitering_rate": {
+   "auc": 0.516,
+   "perm_p_two_sided": 0.8215,
+   "rate_ratio": 0.61,
+   "rate_ratio_ci95": [
+    0.41,
+    0.87
+   ],
+   "share_cases_any": 0.818,
+   "share_controls_any": 0.818,
+   "case_mean": 1.2765,
+   "control_mean": 2.0787
+  }
+ },
+ "log": [
+  [
+   "PROTEFS",
+   "kept existing set"
+  ],
+  [
+   "TOPAZ EXPRESS",
+   "kept existing set"
+  ],
+  [
+   "DIAMOND QUEEN",
+   "new set at 2020-05-20"
+  ],
+  [
+   "PAC ANTARES",
+   "new set at 2019-09-30"
+  ],
+  [
+   "KOTA HARUM",
+   "new set at 2019-10-02"
+  ],
+  [
+   "NEDERLAND REEFER",
+   "confirmed but had no set (fewer than five controls); excluded"
+  ],
+  [
+   "ACHILLEUS",
+   "new set at 2018-08-03"
+  ],
+  [
+   "EVRIDIKI",
+   "kept existing set"
+  ],
+  [
+   "ZAO GALAXY",
+   "kept existing set"
+  ],
+  [
+   "NAVE CIELO",
+   "new set at 2017-12-03"
+  ],
+  [
+   "RIDGEBURY ALEXANDRA Z",
+   "new set at 2017-09-07"
+  ],
+  [
+   "GANNET BULKER",
+   "kept existing set"
+  ],
+  [
+   "CLIPPER SATURN",
+   "kept existing set"
+  ],
+  [
+   "GALISSAS",
+   "kept existing set"
+  ],
+  [
+   "KRITI RUBY",
+   "kept existing set"
+  ],
+  [
+   "SWIFT WINCHESTER",
+   "new set at 2022-09-03"
+  ],
+  [
+   "GOOD HEART",
+   "kept existing set"
+  ],
+  [
+   "SUHAR",
+   "kept existing set"
+  ],
+  [
+   "CMA CGM AMAZON",
+   "kept existing set"
+  ],
+  [
+   "DONALD",
+   "kept existing set"
+  ],
+  [
+   "PS DREAM",
+   "new set at 2023-01-26"
+  ],
+  [
+   "MSC SAMIRA III",
+   "new set at 2025-01-09"
+  ]
+ ]
+}

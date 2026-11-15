@@ -1,0 +1,99 @@
+DIAMOND QUEEN          2020-05-20 class=cargo sea=114.6 aisoff=0 hours=0 | controls=[0, 2, 0, 0, 0, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2377/10000, month 2377/150000; this run: 75 network calls, 23 cache hits
+PAC ANTARES            2019-09-30 class=cargo sea=112.6 aisoff=0 hours=0 | controls=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2446/10000, month 2446/150000; this run: 144 network calls, 24 cache hits
+KOTA HARUM             2019-10-02 class=cargo sea=132.3 aisoff=0 hours=0 | controls=[0, 0, 0, 0, 1, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2511/10000, month 2511/150000; this run: 209 network calls, 25 cache hits
+ACHILLEUS              2018-08-03 class=cargo sea=106.8 aisoff=0 hours=0 | controls=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2571/10000, month 2571/150000; this run: 269 network calls, 26 cache hits
+NAVE CIELO             2017-12-03 class=other_non_fishing sea=106.3 aisoff=0 hours=0 | controls=[0, 0, 0, 1, 0, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2638/10000, month 2638/150000; this run: 336 network calls, 27 cache hits
+RIDGEBURY ALEXANDRA Z  2017-09-07 class=other_non_fishing sea=88.4 aisoff=0 hours=0 | controls=[0, 0, 1, 1, 1, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2686/10000, month 2686/150000; this run: 384 network calls, 28 cache hits
+SWIFT WINCHESTER       2022-09-03 class=other_non_fishing sea=124.6 aisoff=0 hours=0 | controls=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2735/10000, month 2735/150000; this run: 433 network calls, 29 cache hits
+PS DREAM               2023-01-26 class=other_non_fishing sea=128.1 aisoff=0 hours=0 | controls=[0, 1, 0, 0, 0, 0, 0, 0, 2, 0]  GFW usage (TRACE ledger): today 2790/10000, month 2790/150000; this run: 488 network calls, 30 cache hits
+MSC SAMIRA III         2025-01-09 class=cargo sea=74.1 aisoff=0 hours=0 | controls=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  GFW usage (TRACE ledger): today 2856/10000, month 2856/150000; this run: 554 network calls, 31 cache hits
+KOTA HARUM             2019-10-21 class=cargo sea=120.9 aisoff=0 hours=0 | controls=[0, 0, 0, 0, 0, 1, 0, 2, 1, 0]  GFW usage (TRACE ledger): today 2919/10000, month 2919/150000; this run: 617 network calls, 32 cache hits
+{
+ "main": {
+  "n_sets": 21,
+  "n_controls": 210,
+  "aisoff_rate": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5323,
+   "rate_ratio": 1.96,
+   "rate_ratio_ci95": [
+    0.0,
+    5.19
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0658,
+   "control_mean": 0.0336
+  },
+  "aisoff_hours_share": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5375,
+   "rate_ratio": 2.14,
+   "rate_ratio_ci95": [
+    0.0,
+    11.66
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0081,
+   "control_mean": 0.0038
+  },
+  "loitering_rate": {
+   "auc": 0.51,
+   "perm_p_two_sided": 0.895,
+   "rate_ratio": 0.6,
+   "rate_ratio_ci95": [
+    0.4,
+    0.88
+   ],
+   "share_cases_any": 0.81,
+   "share_controls_any": 0.833,
+   "case_mean": 1.2331,
+   "control_mean": 2.0398
+  }
+ },
+ "sensitivity_close_calls": {
+  "n_sets": 22,
+  "n_controls": 220,
+  "aisoff_rate": {
+   "auc": 0.518,
+   "perm_p_two_sided": 0.625,
+   "rate_ratio": 1.64,
+   "rate_ratio_ci95": [
+    0.0,
+    4.24
+   ],
+   "share_cases_any": 0.136,
+   "share_controls_any": 0.1,
+   "case_mean": 0.0628,
+   "control_mean": 0.0384
+  },
+  "aisoff_hours_share": {
+   "auc": 0.518,
+   "perm_p_two_sided": 0.6289,
+   "rate_ratio": 1.48,
+   "rate_ratio_ci95": [
+    0.0,
+    6.78
+   ],
+   "share_cases_any": 0.136,
+   "share_controls_any": 0.1,
+   "case_mean": 0.0077,
+   "control_mean": 0.0052
+  },
+  "loitering_rate": {
+   "auc": 0.516,
+   "perm_p_two_sided": 0.8215,
+   "rate_ratio": 0.61,
+   "rate_ratio_ci95": [
+    0.41,
+    0.87
+   ],
+   "share_cases_any": 0.818,
+   "share_controls_any": 0.818,
+   "case_mean": 1.2765,
+   "control_mean": 2.0787
+  }
+ }
+}
+GFW usage (TRACE ledger): today 2919/10000, month 2919/150000; this run: 617 network calls, 32 cache hits

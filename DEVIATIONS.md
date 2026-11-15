@@ -10,3 +10,16 @@ from `ANALYSIS_PLAN.md`, with its date and reason. Results are reported whatever
 | 3 | 2026-11-15 | (Superseded) Detection window starts 1 Jan 2013 instead of 1 Jan 2015 | A full read of DOJ bulletins found 42 ships for 2015 to 2025, just under the 40-usable threshold. GFW data start in 2012, so 2013 and 2014 detections are measurable. Decided before any outcome was pulled. See `pilot/CASE_COUNT.md`. |
 | 4 | 2026-11-15 | Deviation 3 superseded: the case set covers detections from 2012, but only ships whose 180-day window begins on or after 1 Jan 2017 are compared | GFW intentional AIS-off events begin on 1 Jan 2017 (`pilot/CASE_COUNT.md`). The comparison followed `FIRST_LOOK_PLAN.md`. |
 | 5 | 2026-11-15 | Three ships removed from the case set after the first-look outcomes were known: Nicos I.V. (Oil Pollution Act and Clean Water Act, not APPS), Ocean Princess (APPS case about non-compliant fuel, not oily waste) and Algoma Strongfield (negligent Clean Water Act violation, not APPS). Analysed sets fall from 27 to 24. | Found while preparing a manual check of 10 random cases against the bulletins: these three do not meet the inclusion rule (an APPS conviction for an oily-waste offence) that was set before any outcome was pulled. All three had zero AIS-off events, so the correction strengthens the result; the paper reports the original 27-set result as a sensitivity analysis and discloses when and how the errors were found. |
+
+## 6. Anchor and identity audit (after outcomes were known)
+
+A manual check of 10 random cases against the court documents (`pilot/MANUAL_CHECK_10.md`) found
+one wrong identity and two anchors that did not match the detection date. All ships near the
+comparison were then audited under a rule committed before any outcome was pulled for a changed
+anchor (`ANCHOR_AUDIT_RULE.md`, `pilot/out/anchor_audit.csv`). Of 27 ships examined, 13 were
+confirmed, 9 had their anchor moved to the arrival the court record describes, 3 were dropped
+(Joanna: wrong identity; Sea Faith: corrected window begins in 2016; Longshore: no U.S. call within
+45 days of the stated discharge period) and 2 stayed ineligible. The audited comparison
+(`pilot/audit_rerun.py`, 21 sets) is the main result; the 24-set and 27-set results become
+sensitivity analyses. Under the audited anchors, Ridgebury Alexandra Z, previously one of four
+convicted ships with AIS-off events, has none in its corrected window.
