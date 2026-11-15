@@ -47,11 +47,33 @@ coverage. **Expected usable ships: about 35 to 38.**
 The plan: 40 or more usable, go; 25 to 39, descriptive study only. **The count sits just under
 the threshold.** Power for AUC 0.60 is about 50% at 37 ships.
 
-## The one lever that could change this
+## Extending to detections from 2013 (checked)
 
-Starting the study window at 2013 instead of 2015 is allowed by the data (GFW identity and events
-start in 2012). DOJ prosecuted more vessel cases before 2016 than after. The KKC list, which
-undercounts (it lists 2 cases for 2016, while the bulletins show about 10), still shows 7 cases
-prosecuted in 2013 and 2014. Detections in 2013 and 2014 could plausibly add 15 to 25 ships,
-which would take the usable count to about 50 to 60. **This is an estimate.** The 2013 to 2015
-bulletins sit at older URLs and have not been read yet.
+The bulletins from Aug 2013 to Aug 2015 were also read: 29 PDFs, from the 2019 archived index on
+the Wayback Machine. Sep to Dec 2015 are missing because those files are no longer on the DOJ site.
+
+| Detection year | Additional ships | Count |
+| --- | --- | --- |
+| 2015 (addition) | Murcia Carrier | 1 |
+| 2014 | Selene Leader, Marigola, City of Tokyo, Trident Navigator, Marguerita, Artvin (date to confirm) | 6 |
+| 2013 | Bulk Victory, Neameh, Thetis, Antonis G. Pappadakis, Bellavia and/or Lindavia (Dauelsberg case) | 5 to 6 |
+| 2012 (borderline; GFW starts Jan 2012) | Bow Lind | 1 |
+| **Added** | | **about 13 to 14** |
+
+Excluded: Noble Discoverer (drilling ship, 2012) and non-ship cases.
+
+**Total, detections 2013 to 2025: about 55 ships** (42 + 13 to 14), plus perhaps 2 to 4 more
+in the missing Sep to Dec 2015 bulletins.
+
+**Expected usable: about 45 to 50.** GFW's satellite AIS was thinner in 2013 and 2014, so more of
+the early ships may fail on coverage.
+
+## Power at 45 to 50 usable ships (one primary outcome, 10 controls each)
+
+| True effect | Power at 45 | Power at 50 |
+| --- | --- | --- |
+| AUC 0.60 (small) | about 56% | about 61% |
+| AUC 0.65 (moderate) | about 89% | about 92% |
+
+The study can reliably detect a moderate AIS signature. It would miss a small one about half
+the time.
