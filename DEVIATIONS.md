@@ -33,3 +33,11 @@ discharge and tip) and was a duplicate, now merged; and the unnamed "Aquarosa Sh
 the M/V Aquarosa, charged in 2011 (No. 11-CR-00652, D. Md.), so detected before 2012 and excluded.
 The case set is 51 ships, all named. Star Maia (2022) meets the rule but was not found in the AIS
 identity records under its name.
+
+## 8. All-gaps analysis (ROBUSTNESS_RULE.md, part B) could not be run as intended
+
+The public Global Fishing Watch gaps dataset returns only gaps that meet its intentional-disabling
+criteria: a query without the filter returns the same events as one with it, and a query for
+non-intentional gaps returns none (checked on Evridiki and a control). Part B therefore reproduces
+the main result exactly and is not reported as a separate check. Shorter gaps and gaps near shore
+are not available from the public API, which is stated as a limitation.
