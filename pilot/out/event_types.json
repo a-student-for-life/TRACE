@@ -1,0 +1,40 @@
+{
+ "gaps_NON_FISHING": {
+  "total_reported": 0,
+  "returned": 0,
+  "example_types": []
+ },
+ "gaps_CARGO": {
+  "total_reported": 421,
+  "returned": 50,
+  "example_types": [
+   "cargo"
+  ]
+ },
+ "gaps_BUNKER": {
+  "total_reported": 4,
+  "returned": 4,
+  "example_types": [
+   "bunker"
+  ]
+ },
+ "loitering_NON_FISHING": {
+  "total_reported": 0,
+  "returned": 0,
+  "example_types": []
+ },
+ "loitering_CARGO": {
+  "total_reported": 22998,
+  "returned": 50,
+  "example_types": [
+   "cargo"
+  ]
+ },
+ "loitering_BUNKER": {
+  "total_reported": 905,
+  "returned": 50,
+  "example_types": [
+   "bunker"
+  ]
+ }
+}

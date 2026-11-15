@@ -1,0 +1,16 @@
+# Secrets: the GFW token lives in ~/.trace_secrets/gfw_token or the GFW_TOKEN variable, never here
+.env
+*.token
+*token*.txt
+.trace_secrets/
+secrets/
+
+# API cache and usage ledger (rebuilt by the scripts)
+cache/
+
+# Raw downloads (Marine Cadastre AIS is about 300 MB a day)
+data/raw/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
