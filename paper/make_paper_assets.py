@@ -45,15 +45,28 @@ def rows(p):
 
 # Removed on verification (not an APPS oily-waste conviction); see DEVIATIONS.md, deviation 5.
 EXCL = {"NICOS I.V.", "OCEAN PRINCESS", "ALGOMA STRONGFIELD"}
-sets = [r for r in rows("pilot/out/first_look_sets.csv") if r["set"] not in EXCL]
+# Main analysis: anchors audited against the court record (ANCHOR_AUDIT_RULE.md, deviation 6).
+sets = rows("pilot/out/audit_sets.csv")
+audit = {r["ship"]: r for r in rows("pilot/out/anchor_audit.csv")}
 ident = {r["name"]: r for r in rows("pilot/out/identity_all.csv")}
 frame = {r["name"]: r for r in rows("pilot/all_frame.csv")}
 power = json.load(open(REPO / "pilot/out/power_sim_results.json"))
-first = json.load(open(REPO / "pilot/out/first_look_results_corrected.json"))
+first = json.load(open(REPO / "pilot/out/audit_results.json"))["main"]
+audit_sens = json.load(open(REPO / "pilot/out/audit_results.json"))["sensitivity_close_calls"]
+first_24 = json.load(open(REPO / "pilot/out/first_look_results_corrected.json"))
 first_original = json.load(open(REPO / "pilot/out/first_look_results.json"))
-cases = [c for c in fl.build_cases(g) if c["name"] not in EXCL]
+_ar = importlib.util.spec_from_file_location("ar", REPO / "pilot" / "audit_rerun.py")
+ar = importlib.util.module_from_spec(_ar)
+_ar.loader.exec_module(ar)
+cases = []
+for r in audit.values():
+    if r["decision"] in ("confirmed", "changed"):
+        a = dt.date.fromisoformat(r["new_anchor"])
+        imo = ar.FIX_IMO.get(r["ship"]) or ident[r["ship"]]["imo"]
+        ids = ar.ids_for(g, r["ship"], imo, a)
+        cases.append({"name": r["ship"], "imo": imo, "ids": ids, "anchor": a, "class": ar.vessel_class(g, ids, a)})
 case_names = [r["who"] for r in sets if r["role"] == "case"]
-assert len(case_names) == 24 and len(cases) == 25
+assert len(case_names) == 21 and len(cases) == 22
 
 # ---------------------------------------------------------------- numbers
 FIX_YEARS = {"NILS B": 2014, "LINDAVIA": 2014, "OCEAN HOPE": 2015, "BULK VICTORY": 2012,
@@ -70,12 +83,18 @@ for name, f in frame.items():
         cat[name] = "Analysed"
     elif name in anchor:
         cat[name] = "Excluded (fewer than 5 controls)"
-    elif name in NOT_FOUND:
+    elif name in NOT_FOUND or name == "JOANNA":
         cat[name] = "Not found in GFW"
+    elif name == "LONGSHORE":
+        cat[name] = "No U.S. arrival matching the court record"
     else:
         cat[name] = "Identified; window before 2017"
     if name in anchor:
         year[name] = anchor[name].year
+    elif name in audit and audit[name]["new_anchor"]:
+        year[name] = int(audit[name]["new_anchor"][:4])
+    elif name in ("JOANNA", "LONGSHORE"):
+        year[name] = {"JOANNA": 2021, "LONGSHORE": 2022}[name]
     elif r.get("us_arrival"):
         year[name] = int(r["us_arrival"][:4])
     elif FIX_YEARS.get(name):
@@ -85,7 +104,7 @@ for name, f in frame.items():
 cat["(unnamed, Aquarosa case)"], year["(unnamed, Aquarosa case)"] = "Ship not named", 2015
 cat["(unnamed, Kompaniets case)"], year["(unnamed, Kompaniets case)"] = "Ship not named", 2021
 counts = Counter(cat.values())
-assert sum(counts.values()) == 53 and counts["Analysed"] == 24
+assert sum(counts.values()) == 53 and counts["Analysed"] == 21
 
 case_rows = [r for r in sets if r["role"] == "case"]
 ctrl_rows = [r for r in sets if r["role"] == "control"]
@@ -110,7 +129,8 @@ nums = {
     "control_sea_days_median": float(np.median([float(r["sea_days"]) for r in ctrl_rows])),
     "case_classes": dict(Counter(c["class"] for c in cases if c["name"] in case_names)),
     "anchor_years": dict(Counter(anchor[n].year for n in case_names)),
-    "first_look": first, "first_look_original_27": first_original, "power": power,
+    "first_look": first, "audit_sensitivity_close_calls": audit_sens, "first_look_24": first_24,
+    "first_look_original_27": first_original, "power": power,
 }
 (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=str))
 
@@ -122,17 +142,15 @@ with open(OUT / "cases_table.csv", "w", newline="") as f:
     for c in sorted(cases, key=lambda c: c["anchor"]):
         r = next((x for x in case_rows if x["who"] == c["name"]), None)
         ctrl = [x["aisoff_events"] for x in ctrl_rows if x["set"] == c["name"]]
-        prec = "day/month" if frame[c["name"]]["date_precision"] in ("day", "month") else "year"
-        if c["name"] in ("NAVE CIELO", "LONGSHORE"):
-            prec = "month"
+        prec = {"1": "day", "2": "month", "3": "period"}[audit[c["name"]]["rule_step"]]
         w.writerow([c["name"], c["imo"], c["class"], c["anchor"].isoformat(), prec,
                     r["sea_days"] if r else "", r["aisoff_events"] if r else "", r["aisoff_hours"] if r else "",
                     r["loitering_events"] if r else "", ";".join(ctrl) if r else "excluded"])
 
 # ---------------------------------------------------------------- Figure 1: detections by year
 order = ["Analysed", "Excluded (fewer than 5 controls)", "Identified; window before 2017",
-         "Not found in GFW", "Ship not named"]
-colors = [BLUE, "#7fa7d6", LIGHT, "#e0e0e0", "white"]
+         "No U.S. arrival matching the court record", "Not found in GFW", "Ship not named"]
+colors = [BLUE, "#7fa7d6", LIGHT, "#c9c9c9", "#e0e0e0", "white"]
 yrs = list(range(2012, 2026))
 fig, ax = plt.subplots(figsize=(6.3, 3.2))
 bottom = np.zeros(len(yrs))
@@ -146,8 +164,8 @@ ax.set_ylim(0, 11)
 ax.set_xticks(yrs)
 ax.set_xticklabels([str(y) for y in yrs], fontsize=7.5, rotation=45)
 ax.set_ylabel("Convicted ships")
-ax.set_xlabel("Year of U.S. detection (nearest U.S. arrival)")
-ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=3)
+ax.set_xlabel("Year of U.S. detection")
+ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=2)
 ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
 fig.savefig(OUT / "fig1_timeline.pdf", bbox_inches="tight")
@@ -186,7 +204,7 @@ nums["dark_events"] = dark
 fig, ax = plt.subplots(figsize=(6.3, 3.3))
 land(ax)
 ax.scatter(*zip(*ports), s=14, marker="o", facecolor="white", edgecolor=BLUE, lw=0.9, zorder=3,
-           label=f"U.S. arrival at detection (24 ships)")
+           label=f"U.S. arrival at detection ({len(case_names)} ships)")
 lab = {"EVRIDIKI": "Evridiki", "RIDGEBURY ALEXANDRA Z": "Ridgebury Alexandra Z", "KRITI RUBY": "Kriti Ruby",
        "GOOD HEART": "Good Heart"}
 ax.scatter([d[0] for d in dark], [d[1] for d in dark], s=[12 + d[3] / 6 for d in dark], marker="^",
@@ -196,7 +214,7 @@ for lon, lat, n, h in dark:
     if n in done:
         continue
     done.add(n)
-    off = {"EVRIDIKI": (6, -8), "RIDGEBURY ALEXANDRA Z": (-60, -14), "KRITI RUBY": (5, 6), "GOOD HEART": (5, 5)}[n]
+    off = {"EVRIDIKI": (6, -8), "KRITI RUBY": (5, 6), "GOOD HEART": (5, 5)}[n]
     ax.annotate(lab[n], (lon, lat), xytext=off, textcoords="offset points", fontsize=7, color=RED)
 ax.set_xlim(-170, 40)
 ax.set_ylim(-25, 62)
@@ -240,13 +258,11 @@ fig.savefig(OUT / "fig3_sets.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 
 # ---------------------------------------------------------------- Figure 4: power
-P24 = power["power_24_cases"]
+P24 = power["power_21_cases"]
 rr = [float(k) for k in P24]
 fig, ax = plt.subplots(figsize=(4.2, 2.8))
 ax.plot(rr, [P24[k]["power_cross_sectional"] for k in P24], "-o", color=BLUE, ms=3.5,
         lw=1, label="Matched comparison (design used)")
-ax.plot(rr, [P24[k]["power_before_after"] for k in P24], "--s", color=GREY, ms=3.5,
-        lw=1, label="Before/after detection")
 fr = first["aisoff_rate"]
 ax.axvline(fr["rate_ratio"], color=RED, lw=1, label=f"Observed rate ratio ({fr['rate_ratio']:.1f})")
 ax.axhline(0.8, color="#999999", lw=0.6, ls=":")

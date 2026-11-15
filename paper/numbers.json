@@ -1,53 +1,140 @@
 {
  "funnel": {
-  "Analysed": 24,
+  "Analysed": 21,
   "Excluded (fewer than 5 controls)": 1,
-  "Identified; window before 2017": 19,
-  "Not found in GFW": 7,
+  "Identified; window before 2017": 20,
+  "Not found in GFW": 8,
+  "No U.S. arrival matching the court record": 1,
   "Ship not named": 2
  },
- "n_cases": 24,
- "n_controls": 240,
- "cases_any": 4,
- "controls_any": 16,
+ "n_cases": 21,
+ "n_controls": 210,
+ "cases_any": 3,
+ "controls_any": 19,
  "dist_cases_0_1_2_3plus": [
-  20,
+  18,
   2,
-  1,
+  0,
   1
  ],
  "dist_controls_0_1_2_3plus": [
-  224,
-  9,
+  191,
+  13,
   5,
-  2
+  1
  ],
- "sensitivity": 0.1667,
- "false_positive_rate": 0.0667,
- "likelihood_ratio": 2.5,
+ "sensitivity": 0.1429,
+ "false_positive_rate": 0.0905,
+ "likelihood_ratio": 1.58,
  "ppv": {
-  "0.01": 0.0246,
-  "0.05": 0.1163,
-  "0.1": 0.2174,
-  "0.2": 0.3846
+  "0.01": 0.0157,
+  "0.05": 0.0767,
+  "0.1": 0.1493,
+  "0.2": 0.283
  },
- "case_sea_days_median": 107.0,
- "control_sea_days_median": 111.05,
+ "case_sea_days_median": 114.6,
+ "control_sea_days_median": 114.15,
  "case_classes": {
-  "cargo": 12,
-  "other_non_fishing": 12
+  "cargo": 11,
+  "other_non_fishing": 10
  },
  "anchor_years": {
-  "2020": 1,
-  "2019": 7,
-  "2018": 2,
+  "2020": 2,
+  "2019": 6,
+  "2018": 1,
   "2017": 2,
-  "2021": 3,
-  "2022": 5,
+  "2021": 2,
+  "2022": 4,
   "2023": 3,
   "2025": 1
  },
  "first_look": {
+  "n_sets": 21,
+  "n_controls": 210,
+  "aisoff_rate": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5323,
+   "rate_ratio": 1.96,
+   "rate_ratio_ci95": [
+    0.0,
+    5.19
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0658,
+   "control_mean": 0.0336
+  },
+  "aisoff_hours_share": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5375,
+   "rate_ratio": 2.14,
+   "rate_ratio_ci95": [
+    0.0,
+    11.66
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0081,
+   "control_mean": 0.0038
+  },
+  "loitering_rate": {
+   "auc": 0.51,
+   "perm_p_two_sided": 0.895,
+   "rate_ratio": 0.6,
+   "rate_ratio_ci95": [
+    0.4,
+    0.88
+   ],
+   "share_cases_any": 0.81,
+   "share_controls_any": 0.833,
+   "case_mean": 1.2331,
+   "control_mean": 2.0398
+  }
+ },
+ "audit_sensitivity_close_calls": {
+  "n_sets": 22,
+  "n_controls": 220,
+  "aisoff_rate": {
+   "auc": 0.518,
+   "perm_p_two_sided": 0.625,
+   "rate_ratio": 1.64,
+   "rate_ratio_ci95": [
+    0.0,
+    4.24
+   ],
+   "share_cases_any": 0.136,
+   "share_controls_any": 0.1,
+   "case_mean": 0.0628,
+   "control_mean": 0.0384
+  },
+  "aisoff_hours_share": {
+   "auc": 0.518,
+   "perm_p_two_sided": 0.6289,
+   "rate_ratio": 1.48,
+   "rate_ratio_ci95": [
+    0.0,
+    6.78
+   ],
+   "share_cases_any": 0.136,
+   "share_controls_any": 0.1,
+   "case_mean": 0.0077,
+   "control_mean": 0.0052
+  },
+  "loitering_rate": {
+   "auc": 0.516,
+   "perm_p_two_sided": 0.8215,
+   "rate_ratio": 0.61,
+   "rate_ratio_ci95": [
+    0.41,
+    0.87
+   ],
+   "share_cases_any": 0.818,
+   "share_controls_any": 0.818,
+   "case_mean": 1.2765,
+   "control_mean": 2.0787
+  }
+ },
+ "first_look_24": {
   "n_sets": 24,
   "n_controls": 240,
   "aisoff_rate": {
@@ -200,6 +287,33 @@
     "power_before_after": 0.676,
     "mean_auc_cross_sectional": 0.614
    }
+  },
+  "power_21_cases": {
+   "1.0": {
+    "power_cross_sectional": 0.041,
+    "power_before_after": 0.048,
+    "mean_auc_cross_sectional": 0.499
+   },
+   "1.5": {
+    "power_cross_sectional": 0.132,
+    "power_before_after": 0.085,
+    "mean_auc_cross_sectional": 0.516
+   },
+   "2.0": {
+    "power_cross_sectional": 0.223,
+    "power_before_after": 0.135,
+    "mean_auc_cross_sectional": 0.532
+   },
+   "3.0": {
+    "power_cross_sectional": 0.479,
+    "power_before_after": 0.287,
+    "mean_auc_cross_sectional": 0.561
+   },
+   "5.0": {
+    "power_cross_sectional": 0.841,
+    "power_before_after": 0.644,
+    "mean_auc_cross_sectional": 0.614
+   }
   }
  },
  "dark_events": [
@@ -226,18 +340,6 @@
    2.3703,
    "EVRIDIKI",
    14.620277777777778
-  ],
-  [
-   -93.0856,
-   24.9104,
-   "RIDGEBURY ALEXANDRA Z",
-   16.13888888888889
-  ],
-  [
-   -93.0975,
-   24.9488,
-   "RIDGEBURY ALEXANDRA Z",
-   17.031666666666666
   ],
   [
    -24.9879,

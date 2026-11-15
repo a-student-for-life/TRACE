@@ -60,5 +60,32 @@
    "power_before_after": 0.676,
    "mean_auc_cross_sectional": 0.614
   }
+ },
+ "power_21_cases": {
+  "1.0": {
+   "power_cross_sectional": 0.041,
+   "power_before_after": 0.048,
+   "mean_auc_cross_sectional": 0.499
+  },
+  "1.5": {
+   "power_cross_sectional": 0.132,
+   "power_before_after": 0.085,
+   "mean_auc_cross_sectional": 0.516
+  },
+  "2.0": {
+   "power_cross_sectional": 0.223,
+   "power_before_after": 0.135,
+   "mean_auc_cross_sectional": 0.532
+  },
+  "3.0": {
+   "power_cross_sectional": 0.479,
+   "power_before_after": 0.287,
+   "mean_auc_cross_sectional": 0.561
+  },
+  "5.0": {
+   "power_cross_sectional": 0.841,
+   "power_before_after": 0.644,
+   "mean_auc_cross_sectional": 0.614
+  }
  }
 }
