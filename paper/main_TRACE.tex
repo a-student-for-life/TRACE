@@ -464,30 +464,15 @@ Controls with no event overlap at zero.}
 \subsection{Corrections Made after the Outcomes Were Known}
 \label{sec:verify}
 
-The comparison was first run on 27 ships, with arrival dates taken as the U.S. arrival nearest the
-detection date in the case list; for cases whose bulletins gave only the year, that date was
-approximate. Two corrections followed, each after the outcomes of that version were known, and
-each moved the result towards no difference (Table~\ref{tab:versions}).
-
-First, the case summaries were read in full to prepare a manual check of a random sample of cases.
-Three ships did not meet the inclusion rule: the companies behind Nicos I.V. were convicted under
-the Oil Pollution Act and the Clean Water Act, without an APPS count; the Ocean Princess case
-concerned the burning of non-compliant fuel, an air-emissions offence; and the operator of Algoma
-Strongfield pleaded guilty to a negligent Clean Water Act violation. Removing them gave 24 sets.
-
-Second, the first author compared ten randomly drawn cases with the court documents. One ship,
-Joanna, had been matched to a tanker of the same name that was in Asia when the bulk carrier
-Joanna was inspected in Louisiana, and two arrival dates did not match the court record. All
-ships that could enter the comparison were then checked against the court record under the rule
-in Section~\ref{sec:ident}, which was committed to the repository, together with the per-ship
-evidence and the readings needed to apply it, before any outcome for a changed date was pulled. Of
-the 25 ships, 12 arrival dates were confirmed and kept their matched sets, 9 were moved to the
-arrival the court record describes, and 3 were dropped (Joanna; Sea Faith, whose corrected window
-begins in 2016; and Longshore, whose only U.S. arrival came 53 days after the stated discharge
-period). The moved dates were up to seven months from the dates first used; Pac Antares, for
-example, was caught at Morehead City on 29 September 2019, whereas the first version used an
-arrival at Houston five months earlier. Ships with a moved date received new matched sets, drawn by
-the same procedure.
+The comparison was first run on 27 ships, with arrival dates taken as the U.S. arrival nearest an
+approximate detection date. Two corrections followed, each after the outcomes of that version were
+known, and each moved the result towards no difference (Table~\ref{tab:versions}; details in
+\ref{app:corrections}). First, three ships whose convictions did not meet the inclusion rule were
+removed. Second, after the first author compared ten random cases with the court documents and
+found a wrong identity and two wrong dates, every ship that could enter the comparison was checked
+against the court record under the rule in Section~\ref{sec:ident}, committed before any outcome
+for a changed date was pulled: 12 arrival dates were confirmed, 9 were moved, and 3 ships were
+dropped.
 
 The correction mattered most for Ridgebury Alexandra Z, one of the four ships with AIS-off events
 in the 24-set version. Its two events, in the western Gulf of Mexico in late October and early
@@ -565,7 +550,8 @@ Kota Harum at Guam lies outside the map. Land outlines from Natural Earth \citep
 
 Sixteen of the 21 analysed ships had a discharge period stated in the court record, from a few
 days (PS Dream, Clipper Saturn, Gannet Bulker) to more than a year (Achilleus, Diamond Queen). Across
-them, AIS-off events were as frequent inside the discharge period as in the rest of the year:
+them, AIS-off events were as frequent inside the discharge period as in the rest of the year
+(Fig.~\ref{fig:offence}):
 0.067 against 0.065 events per 30 days at sea, a ratio of 1.0 with a 95\% interval from 0 to 3.1
 (Table~\ref{tab:offence}). Adding Sea Faith and Longshore, which have a stated period but no matched
 set, gave the same result.
@@ -575,6 +561,15 @@ Evridiki in February 2019 (Table~\ref{tab:offevents}). Kriti Ruby's 14-day gap b
 2022, three weeks before the discharges that the court record places between May and September
 2022. Good Heart's gap came four months before its discharges in April 2023, and CMA CGM Amazon's
 nearly five months before its discharge period began.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig5_offence.pdf}
+\caption{The year before the U.S. arrival at which each convicted ship was caught, with the
+discharge period stated in the court record and the intentional AIS-off events. Ships are ordered by
+year of detection. Sea Faith and Longshore have a stated period but no matched set.}
+\label{fig:offence}
+\end{figure}
 
 \begin{table}[t]
 \centering
@@ -698,8 +693,16 @@ The few long gaps are nonetheless striking. Kriti Ruby's 14-day absence in the m
 on a voyage that ended with a guilty plea for concealing pollution, is the kind of event that risk
 tools are designed to flag. Yet it ended before the discharges for which the ship was convicted
 began, and across the convicted ships AIS-off events were no more frequent during discharge periods
-than outside them (Section~\ref{sec:offence}). Where offenders went dark, it was not, on this
-evidence, to hide the discharges.
+than outside them (Section~\ref{sec:offence}). Where offenders went dark, it was not, on this evidence, to hide the discharges.
+
+The cases in which the court record dates individual discharges point the same way. Gannet Bulker
+discharged at anchor near Southwest Pass, off New Orleans, on 13 March 2021; Clipper Saturn at
+anchor off Lom\'e, Togo, on 27 September and 1 October 2021; and PS Dream over three days from
+11 January 2023 on its approach to New Orleans. None had an AIS-off event at those times. In the
+Zao Galaxy case, investigators used the ship's own AIS track to place one discharge about three
+nautical miles west of the Golden Gate Bridge \citep{gcaptain_zao2019}. Several of these discharges
+took place at anchor or near the coast, where Global Fishing Watch would not count a gap as
+intentional in any case, and where the ships stayed visible throughout.
 
 \subsection{Implications for Risk Scoring and Enforcement}
 
@@ -847,7 +850,32 @@ not-for-profit sectors.
 
 %% ---------------------------------------------------------------------------------------
 \appendix
-\section{Supplementary Table}
+\section{Details of the Corrections}
+\label{app:corrections}
+
+First, the case summaries were read in full to prepare a manual check of a random sample of cases.
+Three ships did not meet the inclusion rule: the companies behind Nicos I.V. were convicted under
+the Oil Pollution Act and the Clean Water Act, without an APPS count; the Ocean Princess case
+concerned the burning of non-compliant fuel, an air-emissions offence; and the operator of Algoma
+Strongfield pleaded guilty to a negligent Clean Water Act violation. Removing them gave 24 sets.
+
+Second, the first author compared ten randomly drawn cases with the court documents. One ship,
+Joanna, had been matched to a tanker of the same name that was in Asia when the bulk carrier
+Joanna was inspected in Louisiana, and two arrival dates did not match the court record. All
+ships that could enter the comparison were then checked against the court record under the rule
+in Section~\ref{sec:ident}, which was committed to the repository, together with the per-ship
+evidence and the readings needed to apply it, before any outcome for a changed date was pulled. Of
+the 25 ships, 12 arrival dates were confirmed and kept their matched sets, 9 were moved to the
+arrival the court record describes, and 3 were dropped (Joanna; Sea Faith, whose corrected window
+begins in 2016; and Longshore, whose only U.S. arrival came 53 days after the stated discharge
+period). The moved dates were up to seven months from the dates first used; Pac Antares, for
+example, was caught at Morehead City on 29 September 2019, whereas the first version used an
+arrival at Houston five months earlier. Ships with a moved date received new matched sets, drawn by
+the same procedure.
+
+
+
+\section{Supplementary Tables}
 \label{app:tables}
 
 \begin{table}[h]
