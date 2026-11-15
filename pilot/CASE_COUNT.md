@@ -77,3 +77,26 @@ the early ships may fail on coverage.
 
 The study can reliably detect a moderate AIS signature. It would miss a small one about half
 the time.
+
+## Identity check on every named ship (`pilot/identity_all.py`, 15 Nov 2026)
+
+| Step | Ships |
+| --- | --- |
+| Convicted commercial ships found in DOJ bulletins, detections 2012 to 2025 | 56 |
+| ...with a ship name in the bulletins | 54 |
+| ...matched to one GFW identity with a US arrival near the detection date, automatically | 40 |
+| ...plus ships fixable by IMO number or a corrected date (Ridgebury Alexandra Z, Nils B, Lindavia, Longshore, Ocean Princess, Ocean Hope, Bulk Victory) | 47 |
+| Not in GFW under any name tried (Star Maia, Gallia Graeca, Stavanger Blossom, BBC Magellan, Marguerita, Antonis G. Pappadakis, Bellavia) | 7 |
+
+## The constraint that decides it: AIS-off events start in 2017
+
+GFW's AIS-off (gap) events dataset has **no events before 1 Jan 2017**. Checked worldwide: 0 events
+in Dec 2016, 1,550 in 1 to 10 Jan 2017. Loitering and port-visit events go back to 2012.
+
+Ships whose 180-day window falls inside the AIS-off data (anchor on or after Jul 2017): **27**,
+plus Nave Cielo (the bulletin says boarded Dec 2017) and Atlantic Oasis (May 2017; partial window).
+**About 28 to 29 ships can be measured on the primary outcome (H1, AIS-off).** All 47 can be
+measured on loitering.
+
+Power for H1 at 28 ships (10 controls each, alpha 0.05): about 37% for AUC 0.60, 71% for 0.65,
+92% for 0.70. Under the pre-set rule (25 to 39 usable), this is a **descriptive study only**.
