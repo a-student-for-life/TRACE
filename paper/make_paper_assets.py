@@ -101,10 +101,10 @@ for name, f in frame.items():
         year[name] = FIX_YEARS[name]
     else:
         year[name] = int(f["approx_detection_date"][:4])
-cat["(unnamed, Aquarosa case)"], year["(unnamed, Aquarosa case)"] = "Ship not named", 2015
-cat["(unnamed, Kompaniets case)"], year["(unnamed, Kompaniets case)"] = "Ship not named", 2021
+# Case-list check (DEVIATIONS 7): the unnamed Kompaniets case is Gannet Bulker (duplicate);
+# the unnamed Aquarosa case was detected before 2012. Neither is in the 51-ship case set.
 counts = Counter(cat.values())
-assert sum(counts.values()) == 53 and counts["Analysed"] == 21
+assert sum(counts.values()) == 51 and counts["Analysed"] == 21
 
 case_rows = [r for r in sets if r["role"] == "case"]
 ctrl_rows = [r for r in sets if r["role"] == "control"]
@@ -149,8 +149,8 @@ with open(OUT / "cases_table.csv", "w", newline="") as f:
 
 # ---------------------------------------------------------------- Figure 1: detections by year
 order = ["Analysed", "Excluded (fewer than 5 controls)", "Identified; window before 2017",
-         "No U.S. arrival matching the court record", "Not found in GFW", "Ship not named"]
-colors = [BLUE, "#7fa7d6", LIGHT, "#c9c9c9", "#e0e0e0", "white"]
+         "No U.S. arrival matching the court record", "Not found in GFW"]
+colors = [BLUE, "#7fa7d6", LIGHT, "#c9c9c9", "#e0e0e0"]
 yrs = list(range(2012, 2026))
 fig, ax = plt.subplots(figsize=(6.3, 3.2))
 bottom = np.zeros(len(yrs))

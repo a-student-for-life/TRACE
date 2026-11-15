@@ -4,8 +4,7 @@
   "Excluded (fewer than 5 controls)": 1,
   "Identified; window before 2017": 20,
   "Not found in GFW": 8,
-  "No U.S. arrival matching the court record": 1,
-  "Ship not named": 2
+  "No U.S. arrival matching the court record": 1
  },
  "n_cases": 21,
  "n_controls": 210,

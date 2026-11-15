@@ -1,7 +1,7 @@
 Highlights
 
-- 53 ships convicted of oily-waste offences were compiled from U.S. court bulletins
-- Arrival dates were fixed from the court record before the outcomes were reanalysed
+- 51 ships convicted of oily-waste offences were compiled from U.S. court bulletins
+- Arrival dates and discharge periods were fixed from the court record
 - 3 of 21 convicted ships went dark before detection, against 9.0% of matched ships
-- No detectable difference in AIS disabling: rate ratio 2.0, p = 0.53
+- AIS-off events were no more frequent during discharge periods than outside them
 - Approximate arrival dates had produced a spurious, nominally significant signal
