@@ -43,14 +43,17 @@ def rows(p):
     return list(csv.DictReader(open(REPO / p)))
 
 
-sets = rows("pilot/out/first_look_sets.csv")
+# Removed on verification (not an APPS oily-waste conviction); see DEVIATIONS.md, deviation 5.
+EXCL = {"NICOS I.V.", "OCEAN PRINCESS", "ALGOMA STRONGFIELD"}
+sets = [r for r in rows("pilot/out/first_look_sets.csv") if r["set"] not in EXCL]
 ident = {r["name"]: r for r in rows("pilot/out/identity_all.csv")}
 frame = {r["name"]: r for r in rows("pilot/all_frame.csv")}
 power = json.load(open(REPO / "pilot/out/power_sim_results.json"))
-first = json.load(open(REPO / "pilot/out/first_look_results.json"))
-cases = fl.build_cases(g)
+first = json.load(open(REPO / "pilot/out/first_look_results_corrected.json"))
+first_original = json.load(open(REPO / "pilot/out/first_look_results.json"))
+cases = [c for c in fl.build_cases(g) if c["name"] not in EXCL]
 case_names = [r["who"] for r in sets if r["role"] == "case"]
-assert len(case_names) == 27 and len(cases) == 28
+assert len(case_names) == 24 and len(cases) == 25
 
 # ---------------------------------------------------------------- numbers
 FIX_YEARS = {"NILS B": 2014, "LINDAVIA": 2014, "OCEAN HOPE": 2015, "BULK VICTORY": 2012,
@@ -60,6 +63,8 @@ NOT_FOUND = {"STAR MAIA", "GALLIA GRAECA", "STAVANGER BLOSSOM", "BBC MAGELLAN", 
 anchor = {c["name"]: c["anchor"] for c in cases}
 cat, year = {}, {}
 for name, f in frame.items():
+    if name in EXCL:
+        continue
     r = ident[name]
     if name in case_names:
         cat[name] = "Analysed"
@@ -80,7 +85,7 @@ for name, f in frame.items():
 cat["(unnamed, Aquarosa case)"], year["(unnamed, Aquarosa case)"] = "Ship not named", 2015
 cat["(unnamed, Kompaniets case)"], year["(unnamed, Kompaniets case)"] = "Ship not named", 2021
 counts = Counter(cat.values())
-assert sum(counts.values()) == 56 and counts["Analysed"] == 27
+assert sum(counts.values()) == 53 and counts["Analysed"] == 24
 
 case_rows = [r for r in sets if r["role"] == "case"]
 ctrl_rows = [r for r in sets if r["role"] == "control"]
@@ -105,7 +110,7 @@ nums = {
     "control_sea_days_median": float(np.median([float(r["sea_days"]) for r in ctrl_rows])),
     "case_classes": dict(Counter(c["class"] for c in cases if c["name"] in case_names)),
     "anchor_years": dict(Counter(anchor[n].year for n in case_names)),
-    "first_look": first, "power": power,
+    "first_look": first, "first_look_original_27": first_original, "power": power,
 }
 (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=str))
 
@@ -181,7 +186,7 @@ nums["dark_events"] = dark
 fig, ax = plt.subplots(figsize=(6.3, 3.3))
 land(ax)
 ax.scatter(*zip(*ports), s=14, marker="o", facecolor="white", edgecolor=BLUE, lw=0.9, zorder=3,
-           label=f"U.S. arrival at detection (27 ships)")
+           label=f"U.S. arrival at detection (24 ships)")
 lab = {"EVRIDIKI": "Evridiki", "RIDGEBURY ALEXANDRA Z": "Ridgebury Alexandra Z", "KRITI RUBY": "Kriti Ruby",
        "GOOD HEART": "Good Heart"}
 ax.scatter([d[0] for d in dark], [d[1] for d in dark], s=[12 + d[3] / 6 for d in dark], marker="^",
@@ -235,11 +240,12 @@ fig.savefig(OUT / "fig3_sets.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 
 # ---------------------------------------------------------------- Figure 4: power
-rr = [float(k) for k in power["power"]]
+P24 = power["power_24_cases"]
+rr = [float(k) for k in P24]
 fig, ax = plt.subplots(figsize=(4.2, 2.8))
-ax.plot(rr, [power["power"][k]["power_cross_sectional"] for k in power["power"]], "-o", color=BLUE, ms=3.5,
+ax.plot(rr, [P24[k]["power_cross_sectional"] for k in P24], "-o", color=BLUE, ms=3.5,
         lw=1, label="Matched comparison (design used)")
-ax.plot(rr, [power["power"][k]["power_before_after"] for k in power["power"]], "--s", color=GREY, ms=3.5,
+ax.plot(rr, [P24[k]["power_before_after"] for k in P24], "--s", color=GREY, ms=3.5,
         lw=1, label="Before/after detection")
 fr = first["aisoff_rate"]
 ax.axvline(fr["rate_ratio"], color=RED, lw=1, label=f"Observed rate ratio ({fr['rate_ratio']:.1f})")

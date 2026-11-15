@@ -1,8 +1,6 @@
 name,imo,class,anchor,date_precision,sea_days,aisoff_events,aisoff_hours,loitering_events,control_aisoff_events
-NICOS I.V.,9103843,other_non_fishing,2017-07-08,year,57.2,0,0,0,0;0;0;0;1;0;0;0;2;0
 RIDGEBURY ALEXANDRA Z,9439785,other_non_fishing,2017-11-15,year,78.6,2,33.2,10,0;1;0;0;0;0;0;0;0;0
 NAVE CIELO,9301976,other_non_fishing,2017-12-09,month,104.2,0,0,10,0;0;0;0;0;0;0;0;0;0
-OCEAN PRINCESS,9245196,cargo,2017-12-30,year,104.7,0,0,1,0;0;0;0;1;0;2;0;0;0
 SEA FAITH,9258674,other_non_fishing,2018-01-26,year,82.9,0,0,12,0;0;0;0;0;0;0;1;0;0
 ACHILLEUS,9228021,cargo,2018-09-01,year,96.5,0,0,4,0;0;0;0;0;0;0;0;0;0
 CMA CGM AMAZON,9706308,cargo,2019-01-10,day/month,133.6,0,0,2,0;0;0;0;1;0;0;0;0;0
@@ -10,7 +8,6 @@ ZAO GALAXY,9566150,other_non_fishing,2019-02-11,year,118.3,0,0,1,0;0;0;0;1;0;0;1
 NEDERLAND REEFER,9015199,carrier,2019-02-21,year,,,,,excluded
 EVRIDIKI,9318137,other_non_fishing,2019-03-10,day/month,151.3,4,152.4,4,0;2;0;0;0;0;0;0;0;0
 PAC ANTARES,9262962,cargo,2019-04-20,year,114.8,0,0,1,0;0;0;0;0;0;0;0;0;0
-ALGOMA STRONGFIELD,9613953,cargo,2019-05-29,year,56.8,0,0,0,0;0;0;1;0;0;0;0;0;0
 TOPAZ EXPRESS,9552800,other_non_fishing,2019-07-08,year,135.8,0,0,5,0;1;0;0;1;0;0;0;0;0
 KOTA HARUM,9238636,cargo,2019-10-10,day/month,129.4,0,0,0,0;0;0;0;0;0;0;0;0;0
 DIAMOND QUEEN,9642136,cargo,2019-10-26,year,126.3,0,0,7,0;0;0;0;0;0;0;0;0;0

@@ -1,0 +1,48 @@
+{
+ "n_sets": 24,
+ "n_controls": 240,
+ "aisoff_rate": {
+  "auc": 0.552,
+  "perm_p_two_sided": 0.0369,
+  "rate_ratio": 2.88,
+  "rate_ratio_ci95": [
+   0.42,
+   6.82
+  ],
+  "share_cases_any": 0.167,
+  "share_controls_any": 0.067,
+  "case_mean": 0.0894,
+  "control_mean": 0.0311
+ },
+ "aisoff_hours_share": {
+  "auc": 0.552,
+  "perm_p_two_sided": 0.039,
+  "rate_ratio": 2.77,
+  "rate_ratio_ci95": [
+   0.15,
+   12.09
+  ],
+  "share_cases_any": 0.167,
+  "share_controls_any": 0.067,
+  "case_mean": 0.0078,
+  "control_mean": 0.0028
+ },
+ "loitering_rate": {
+  "auc": 0.56,
+  "perm_p_two_sided": 0.3457,
+  "rate_ratio": 0.67,
+  "rate_ratio_ci95": [
+   0.46,
+   0.91
+  ],
+  "share_cases_any": 0.875,
+  "share_controls_any": 0.783,
+  "case_mean": 1.5069,
+  "control_mean": 2.2549
+ },
+ "excluded_after_audit": {
+  "NICOS I.V.": "Convicted under the Oil Pollution Act and Clean Water Act, not APPS",
+  "OCEAN PRINCESS": "APPS case about burning non-compliant fuel (air emissions), not oily waste",
+  "ALGOMA STRONGFIELD": "Negligent Clean Water Act violation, not APPS"
+ }
+}

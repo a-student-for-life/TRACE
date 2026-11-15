@@ -1,53 +1,101 @@
 {
  "funnel": {
-  "Analysed": 27,
+  "Analysed": 24,
   "Excluded (fewer than 5 controls)": 1,
   "Identified; window before 2017": 19,
   "Not found in GFW": 7,
   "Ship not named": 2
  },
- "n_cases": 27,
- "n_controls": 270,
+ "n_cases": 24,
+ "n_controls": 240,
  "cases_any": 4,
- "controls_any": 21,
+ "controls_any": 16,
  "dist_cases_0_1_2_3plus": [
-  23,
+  20,
   2,
   1,
   1
  ],
  "dist_controls_0_1_2_3plus": [
-  249,
-  12,
-  7,
+  224,
+  9,
+  5,
   2
  ],
- "sensitivity": 0.1481,
- "false_positive_rate": 0.0778,
- "likelihood_ratio": 1.9,
+ "sensitivity": 0.1667,
+ "false_positive_rate": 0.0667,
+ "likelihood_ratio": 2.5,
  "ppv": {
-  "0.01": 0.0189,
-  "0.05": 0.0911,
-  "0.1": 0.1747,
-  "0.2": 0.3226
+  "0.01": 0.0246,
+  "0.05": 0.1163,
+  "0.1": 0.2174,
+  "0.2": 0.3846
  },
- "case_sea_days_median": 104.2,
- "control_sea_days_median": 108.85,
+ "case_sea_days_median": 107.0,
+ "control_sea_days_median": 111.05,
  "case_classes": {
-  "cargo": 14,
-  "other_non_fishing": 13
+  "cargo": 12,
+  "other_non_fishing": 12
  },
  "anchor_years": {
   "2020": 1,
-  "2019": 8,
+  "2019": 7,
   "2018": 2,
-  "2017": 4,
+  "2017": 2,
   "2021": 3,
   "2022": 5,
   "2023": 3,
   "2025": 1
  },
  "first_look": {
+  "n_sets": 24,
+  "n_controls": 240,
+  "aisoff_rate": {
+   "auc": 0.552,
+   "perm_p_two_sided": 0.0369,
+   "rate_ratio": 2.88,
+   "rate_ratio_ci95": [
+    0.42,
+    6.82
+   ],
+   "share_cases_any": 0.167,
+   "share_controls_any": 0.067,
+   "case_mean": 0.0894,
+   "control_mean": 0.0311
+  },
+  "aisoff_hours_share": {
+   "auc": 0.552,
+   "perm_p_two_sided": 0.039,
+   "rate_ratio": 2.77,
+   "rate_ratio_ci95": [
+    0.15,
+    12.09
+   ],
+   "share_cases_any": 0.167,
+   "share_controls_any": 0.067,
+   "case_mean": 0.0078,
+   "control_mean": 0.0028
+  },
+  "loitering_rate": {
+   "auc": 0.56,
+   "perm_p_two_sided": 0.3457,
+   "rate_ratio": 0.67,
+   "rate_ratio_ci95": [
+    0.46,
+    0.91
+   ],
+   "share_cases_any": 0.875,
+   "share_controls_any": 0.783,
+   "case_mean": 1.5069,
+   "control_mean": 2.2549
+  },
+  "excluded_after_audit": {
+   "NICOS I.V.": "Convicted under the Oil Pollution Act and Clean Water Act, not APPS",
+   "OCEAN PRINCESS": "APPS case about burning non-compliant fuel (air emissions), not oily waste",
+   "ALGOMA STRONGFIELD": "Negligent Clean Water Act violation, not APPS"
+  }
+ },
+ "first_look_original_27": {
   "n_sets": 27,
   "n_controls": 270,
   "aisoff_rate": {
@@ -124,6 +172,33 @@
     "power_cross_sectional": 0.879,
     "power_before_after": 0.697,
     "mean_auc_cross_sectional": 0.613
+   }
+  },
+  "power_24_cases": {
+   "1.0": {
+    "power_cross_sectional": 0.04,
+    "power_before_after": 0.049,
+    "mean_auc_cross_sectional": 0.5
+   },
+   "1.5": {
+    "power_cross_sectional": 0.119,
+    "power_before_after": 0.089,
+    "mean_auc_cross_sectional": 0.515
+   },
+   "2.0": {
+    "power_cross_sectional": 0.25,
+    "power_before_after": 0.139,
+    "mean_auc_cross_sectional": 0.533
+   },
+   "3.0": {
+    "power_cross_sectional": 0.53,
+    "power_before_after": 0.335,
+    "mean_auc_cross_sectional": 0.563
+   },
+   "5.0": {
+    "power_cross_sectional": 0.882,
+    "power_before_after": 0.676,
+    "mean_auc_cross_sectional": 0.614
    }
   }
  },
