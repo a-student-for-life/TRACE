@@ -1,0 +1,28 @@
+ship,source,detection_evidence,rule_step,old_anchor,new_anchor,decision,note
+PROTEFS,ECS bulletin Oct 2021,"Inspected Newport News, VA, 10 Jun 2020",1,2020-06-09,2020-06-09,confirmed,
+TOPAZ EXPRESS,ECS bulletin Mar 2020,Discharges May-Jul 2019; case in D. Hawaii,3,2019-07-08,2019-07-08,confirmed,Honolulu visit 8-26 Jul 2019
+DIAMOND QUEEN,ECS bulletin Jul 2020,"Arrived Port Canaveral, FL, 22 May 2020",1,2019-10-26,2020-05-20,changed,Cape Canaveral visit
+PAC ANTARES,"DOJ E.D.N.C. release, 1 Dec 2020 (bulletins give no date or port)","Arrived Morehead City, NC, 29 Sep 2019",1,2019-04-20,2019-09-30,changed,Morehead City 34.63N 76.66W
+KOTA HARUM,ECS bulletin Feb 2021,"Oil discharge reported in Apra Harbor, Guam, October 2019",2,2019-10-10,2019-10-02,changed,Old anchor was Saipan; Apra visits 2 Oct and 21 Oct (sensitivity: 21 Oct)
+NEDERLAND REEFER,ECS bulletin Nov 2019,Entered Delaware Bay 21 Feb 2019,1,2019-02-21,2019-02-21,confirmed,Still fewer than five controls; excluded as before
+ACHILLEUS,ECS bulletin Aug 2019,"Entered Charleston, SC, 14 Aug 2018",1,2018-09-01,2018-08-03,changed,Charleston visit 3-28 Aug 2018
+EVRIDIKI,ECS bulletin Jan 2020,Arrived Delaware Bay 10 Mar 2019,1,2019-03-10,2019-03-10,confirmed,
+ZAO GALAXY,ECS bulletin Nov 2019,"Arrived Richmond, CA, 11 Feb 2019",1,2019-02-11,2019-02-11,confirmed,San Francisco Bay
+SEA FAITH,ECS bulletin Mar 2018,Discharges 10-18 Mar 2017 in Caribbean and Gulf; case in S.D. Texas,3,2018-01-26,2017-03-19,dropped,"First Texas visit after 18 Mar 2017 is 19 Mar (Corpus Christi); window starts 2016, ineligible"
+ATLANTIC OASIS,ECS bulletin Jun 2018,Coast Guard inspection May 2017 (no port),2,2017-06-12,2017-05-16,ineligible,"Window starts 2016, as before"
+NAVE CIELO,ECS bulletin Jan 2019,Boarded December 2017 (no port; case in D. Delaware),2,2017-12-09,2017-12-03,changed,"First U.S. visit in Dec 2017, Marcus Hook"
+RIDGEBURY ALEXANDRA Z,ECS bulletin Mar 2019,Discharges Jun-Sep 2017; case in W.D. Louisiana,3,2017-11-15,2017-09-07,changed,"Old anchor was Houston, Nov 2017; Lake Charles visit 7 Sep-1 Oct 2017"
+ETC MENA,ECS bulletin Jul 2017,Port inspection April 2016,2,2016-04-25,2016-03-31,ineligible,"Window starts 2015, as before"
+GANNET BULKER,"DOJ OPA release, Jul 2025","Crew report 14 Mar 2021 while anchored near Southwest Pass, New Orleans",1,2021-03-13,2021-03-13,confirmed,
+JOANNA,ECS bulletin Jun 2022,Bulk carrier inspected 11 Mar 2021; case in E.D. Louisiana,1,2021-04-16,,dropped,AIS match (IMO 9279111) is a tanker in Asia in Mar 2021; no bulk-carrier candidate with a Louisiana visit
+CLIPPER SATURN,"DOJ S.D. Tex. release, Jul 2023",Inspected Houston 28 Oct 2021,1,2021-10-28,2021-10-28,confirmed,
+LONGSHORE,ECS bulletin Oct 2022,Discharges Oct-Dec 2021; case in S.D. California,3,2022-02-22,,dropped,"First California visit 22 Feb 2022 is 53 days after Dec 2021, beyond 45 days (sensitivity: retained)"
+GALISSAS,ENRD case page; D.R.I. release,"Arrived off Rhode Island 19 Feb 2022, boarded next day",1,2022-02-20,2022-02-20,confirmed,
+KRITI RUBY,"DOJ OPA release, 23 Dec 2024","Port call Sewaren, NJ, September 2022",2,2022-09-14,2022-09-14,confirmed,
+SWIFT WINCHESTER,ENRD case page; DOJ release,Entered Baton Rouge 25 Aug and Port Arthur 7 Sep 2022,1,2022-08-13,2022-09-03,changed,Old anchor was St Croix; no AIS visit near Baton Rouge 25 Aug
+GOOD HEART,DOJ S.D. Tex. release,"Port state control exam 29 Apr 2023, Corpus Christi",1,2023-04-29,2023-04-29,confirmed,
+SUHAR,ENRD case page; N.D. Fla. release,Arrived Pensacola 25 Aug 2023,1,2023-08-26,2023-08-26,confirmed,
+CMA CGM AMAZON,ECS bulletin Jul 2019,False ORB presented at Port of Los Angeles 11 Jan 2019,1,2019-01-10,2019-01-10,confirmed,
+DONALD,ECS bulletin Jan 2023,Port State Control exam San Diego 31 May 2022,1,2022-05-30,2022-05-30,confirmed,
+PS DREAM,DOJ OPA release,Arrived New Orleans 26 Jan 2023,1,2023-03-22,2023-01-26,changed,"Old anchor was Harbor Island, Mar 2023"
+MSC SAMIRA III,"DOJ release, Sep 2026",Two calls at Philadelphia in January 2025,2,2025-01-26,2025-01-09,changed,Marcus Hook visits 9 Jan and 26 Jan (sensitivity: 26 Jan)

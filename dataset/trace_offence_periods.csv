@@ -1,0 +1,22 @@
+ship,period_start,period_end,rule_step,source,evidence
+PROTEFS,2020-04-01,2020-06-30,1,ECS bulletin,between April and June 2020
+TOPAZ EXPRESS,2019-05-01,2019-07-31,1,ECS bulletin,between May and July 2019
+DIAMOND QUEEN,2019-04-01,2020-05-22,1,ECS bulletin,from approximately April 2019 until arrival at Port Canaveral on 22 May 2020
+PAC ANTARES,2019-04-01,2019-09-30,1,ECS bulletin,between April 2019 and September 2019
+KOTA HARUM,,,3,ECS bulletin,"oil discharge reported in Apra Harbor, Guam, October 2019 (in port, not at sea)"
+ACHILLEUS,2017-04-01,2018-08-31,1,ECS bulletin,from April 2017 to August 2018
+EVRIDIKI,2018-12-01,2019-03-31,1,ECS bulletin,discharges between December 2018 and March 2019
+ZAO GALAXY,,,3,ECS bulletin,during the voyage (no period)
+NAVE CIELO,,,3,ECS bulletin,no period stated
+RIDGEBURY ALEXANDRA Z,2017-06-01,2017-09-30,1,ECS bulletin,between June and September 2017
+GANNET BULKER,2021-03-13,2021-03-13,2,DOJ release,"on or about 13 March 2021, at anchor near Southwest Pass"
+CLIPPER SATURN,2021-09-27,2021-10-01,2,DOJ S.D. Tex. release,"on 27 September and 1 October 2021, anchored near Lome, Togo"
+GALISSAS,2021-11-01,2022-02-28,1,DOJ OPA release,three occasions between November 2021 and February 2022
+KRITI RUBY,2022-05-01,2022-09-30,1,DOJ OPA release,multiple occasions between May and September 2022
+SWIFT WINCHESTER,2022-02-01,2022-08-31,1,DOJ OPA release,between February 2022 and August 2022
+GOOD HEART,2023-04-01,2023-04-30,1,ENRD case page,at least two occasions in April 2023
+SUHAR,,,3,ENRD case page,regularly discharged (no period)
+CMA CGM AMAZON,2018-07-01,2019-01-31,1,ECS bulletin,between July 2018 and January 2019
+DONALD,,,3,DOJ releases,discharges not dated; ORB lacked entries 2 March to 24 May 2022
+PS DREAM,2023-01-11,2023-01-13,2,DOJ releases,"beginning 11 January 2023, over three days, on the voyage to New Orleans"
+MSC SAMIRA III,2024-06-01,2025-01-31,1,DOJ release via press,between June 2024 and January 2025
