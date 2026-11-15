@@ -57,3 +57,26 @@ the set is fixed. The analysis (`analyse` in `pilot/first_look.py`) is unchanged
 
 The audited result becomes the main result. The 24-set and 27-set results are reported as
 sensitivity analyses, with the history of both corrections stated in the paper.
+
+## Addendum: readings needed to apply the rule (committed before outcomes for changed anchors)
+
+Applying the rule to the evidence required three readings that the text above leaves open. They
+are fixed here before any outcome is pulled for a changed anchor.
+
+1. Step 3, discharge period given to the month: the end of the period is taken to fall within the
+   stated final month, so visits starting in that month count ("between June and September 2017"
+   admits a visit starting on 7 September 2017).
+2. Step 2, more than one visit at the stated port in the stated month: the first such visit is used,
+   as in the no-port case.
+3. Two dated port calls in the sources (Swift Winchester: Baton Rouge 25 August and Port Arthur
+   7 September 2022): the visit nearest to either date within 14 days, which here is the same visit
+   under both readings.
+
+Pre-specified sensitivity analysis: the main result is recomputed with the alternative choice in
+each case the rule leaves close (Kota Harum second Apra Harbor visit, 21 October 2019; MSC Samira
+III second Philadelphia-area visit, 26 January 2025; Longshore retained at its San Diego arrival of
+22 February 2022, which falls 53 days after the stated discharge period and so outside step 3's
+45-day limit). For a ship whose original anchor equals the alternative, the original matched set
+is reused.
+
+The per-ship evidence and decisions are in `pilot/out/anchor_audit.csv`.
