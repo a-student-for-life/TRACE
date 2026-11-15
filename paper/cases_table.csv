@@ -1,0 +1,29 @@
+name,imo,class,anchor,date_precision,sea_days,aisoff_events,aisoff_hours,loitering_events,control_aisoff_events
+NICOS I.V.,9103843,other_non_fishing,2017-07-08,year,57.2,0,0,0,0;0;0;0;1;0;0;0;2;0
+RIDGEBURY ALEXANDRA Z,9439785,other_non_fishing,2017-11-15,year,78.6,2,33.2,10,0;1;0;0;0;0;0;0;0;0
+NAVE CIELO,9301976,other_non_fishing,2017-12-09,month,104.2,0,0,10,0;0;0;0;0;0;0;0;0;0
+OCEAN PRINCESS,9245196,cargo,2017-12-30,year,104.7,0,0,1,0;0;0;0;1;0;2;0;0;0
+SEA FAITH,9258674,other_non_fishing,2018-01-26,year,82.9,0,0,12,0;0;0;0;0;0;0;1;0;0
+ACHILLEUS,9228021,cargo,2018-09-01,year,96.5,0,0,4,0;0;0;0;0;0;0;0;0;0
+CMA CGM AMAZON,9706308,cargo,2019-01-10,day/month,133.6,0,0,2,0;0;0;0;1;0;0;0;0;0
+ZAO GALAXY,9566150,other_non_fishing,2019-02-11,year,118.3,0,0,1,0;0;0;0;1;0;0;1;0;0
+NEDERLAND REEFER,9015199,carrier,2019-02-21,year,,,,,excluded
+EVRIDIKI,9318137,other_non_fishing,2019-03-10,day/month,151.3,4,152.4,4,0;2;0;0;0;0;0;0;0;0
+PAC ANTARES,9262962,cargo,2019-04-20,year,114.8,0,0,1,0;0;0;0;0;0;0;0;0;0
+ALGOMA STRONGFIELD,9613953,cargo,2019-05-29,year,56.8,0,0,0,0;0;0;1;0;0;0;0;0;0
+TOPAZ EXPRESS,9552800,other_non_fishing,2019-07-08,year,135.8,0,0,5,0;1;0;0;1;0;0;0;0;0
+KOTA HARUM,9238636,cargo,2019-10-10,day/month,129.4,0,0,0,0;0;0;0;0;0;0;0;0;0
+DIAMOND QUEEN,9642136,cargo,2019-10-26,year,126.3,0,0,7,0;0;0;0;0;0;0;0;0;0
+PROTEFS,9286633,cargo,2020-06-09,day/month,123.4,0,0,4,0;0;0;0;0;0;0;0;0;0
+GANNET BULKER,9441300,cargo,2021-03-13,day/month,133.0,0,0,5,0;0;0;0;0;2;1;0;0;0
+JOANNA,9279111,other_non_fishing,2021-04-16,day/month,96.2,0,0,2,0;0;0;0;0;0;0;2;0;0
+CLIPPER SATURN,9699517,other_non_fishing,2021-10-28,day/month,90.5,0,0,0,0;0;0;0;0;0;0;0;0;0
+GALISSAS,9397781,other_non_fishing,2022-02-20,day/month,73.4,0,0,5,0;0;0;0;0;0;0;0;0;4
+LONGSHORE,9450806,cargo,2022-02-22,month,109.8,0,0,8,0;0;0;0;0;0;0;0;0;0
+DONALD,9273791,cargo,2022-05-30,day/month,96.6,0,0,3,0;0;0;0;0;0;0;0;0;0
+SWIFT WINCHESTER,9470909,other_non_fishing,2022-08-13,day/month,129.3,0,0,14,0;0;0;0;0;0;0;3;0;0
+KRITI RUBY,9391282,other_non_fishing,2022-09-14,day/month,121.3,1,345.4,16,0;0;0;0;0;0;0;0;0;0
+PS DREAM,9358307,other_non_fishing,2023-03-22,year,96.1,0,0,5,0;0;0;0;0;0;0;0;0;0
+GOOD HEART,9669380,cargo,2023-04-29,day/month,87.7,1,18.1,2,0;2;0;0;0;0;0;0;0;0
+SUHAR,8509399,cargo,2023-08-26,day/month,89.8,0,0,0,0;0;0;0;0;0;0;0;1;0
+MSC SAMIRA III,9434462,cargo,2025-01-26,year,74.1,0,0,5,0;0;0;0;0;0;2;0;0;0

@@ -1,0 +1,697 @@
+%% TRACE manuscript -- Elsevier elsarticle template
+%% Compile: pdflatex, bibtex, pdflatex, pdflatex
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{siunitx}
+\usepackage{orcidlink}
+\setlength{\emergencystretch}{2em}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\graphicspath{{figures/}}
+
+\journal{Marine Pollution Bulletin}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{\large TRACE: Do Ships Convicted of Illegal Oil Discharge Switch Off AIS? A Matched Comparison Using U.S. Court Cases}
+
+\author[dbit]{Janice Miranda\,\orcidlink{0009-0000-3700-7300}\corref{cor1}}
+\ead{223janice0004@dbit.in}
+\author[dbit]{Amiya Tripathy}
+\cortext[cor1]{Corresponding author.}
+\affiliation[dbit]{organization={Department of Computer Engineering, Don Bosco Institute of Technology},
+            city={Mumbai},
+            country={India}}
+
+\begin{abstract}
+Switching off the Automatic Identification System (AIS) is widely read as a sign that a ship has
+something to hide, and AIS gaps feed many vessel risk scores. Whether ships that deliberately
+discharge oily waste actually go dark has not been tested against ships proven to have done so.
+This paper compiles 56 commercial ships convicted in U.S. courts of oily-waste offences under the
+Act to Prevent Pollution from Ships, from every available Environmental Crimes Section bulletin of
+2013 to 2026, and identifies 47 in Global Fishing Watch AIS records. Because intentional AIS-off
+events in these records begin in 2017, 27 ships could be compared, each with ten foreign-flag
+ships of the same class that called at a U.S. port in the same month and spent a similar time at
+sea. In the 180 days before the U.S. arrival at which they were caught, 4 of the 27 convicted
+ships (14.8\%) had at least one AIS-off event, against 21 of 270 matched ships (7.8\%), a rate
+ratio of 2.2 (95\% CI 0.28--5.2; AUC 0.54, $p = 0.17$). Loitering showed no difference. The
+analysis was fixed before any convicted ship's outcome was pulled. Most convicted ships did not
+switch AIS off, while one tanker was dark for 14 days in the mid-Atlantic. As a flag, an
+AIS-off event would identify about one offender in seven and, at a 5\% offender rate, would be
+correct for fewer than one flagged ship in ten. AIS gaps are therefore a weak indicator of
+deliberate oil discharge.
+\end{abstract}
+
+\begin{keyword}
+Automatic Identification System \sep AIS disabling \sep Illegal oil discharge \sep MARPOL \sep Act to Prevent Pollution from Ships \sep Matched controls
+\end{keyword}
+
+\end{frontmatter}
+
+%% ---------------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Operational discharge of oily waste from ships remains a persistent source of marine oil
+pollution. A global analysis of Sentinel-1 imagery found that about 90\% of oil slicks lay within
+160~km of shorelines, with dense slick belts following shipping routes, and that anthropogenic
+discharges outweighed natural seepage by slick area by an order of magnitude \citep{dong2022}. On
+board, the oily water that collects in a ship's bilges must pass through an oily water separator
+or be landed ashore, and every transfer must be entered in the Oil Record Book
+\citep{marpol}. Bypassing the separator with a so-called magic pipe saves time and money, and is
+hard to see from outside the ship.
+
+The Automatic Identification System (AIS) is the main public record of where ships are, and it is
+increasingly used to look for ships that behave as if they have something to hide. A ship that
+stops transmitting while at sea is the clearest such behaviour. AIS disabling has been mapped in
+commercial fisheries, where it obscures up to 6\% of vessel activity and concentrates near
+exclusive economic zone boundaries and transshipment areas \citep{welch2022}, methods have been
+proposed to separate intentional switching off from loss of reception \citep{mazzarella2017}, and
+satellite imaging has shown that much industrial activity at sea is not visible in public AIS at
+all \citep{paolo2024}. Commercial risk tools and enforcement agencies use gaps in the same way,
+treating a ship that goes dark as one worth a closer look.
+
+For deliberate oil discharge, this reading has not been tested against ships known to have
+offended. Studies that link slicks to ships work forward from a slick seen in a satellite image to
+the ship that AIS places near it \citep{liu2021}, and the legal literature has examined how far
+such evidence can support a prosecution \citep{zhang2024}. Neither asks whether ships that do
+discharge illegally behave differently on AIS from ships that do not. The question has practical
+weight. If offending ships routinely go dark, AIS gaps are a useful way to choose which ships to
+inspect. If they do not, a risk score built on gaps will pass over most of them.
+
+United States prosecutions offer an unusual ground truth for this question. Under the Act to
+Prevent Pollution from Ships (APPS) \citep{apps_statute}, foreign ships that arrive at U.S. ports
+with a falsified Oil Record Book can be prosecuted for the record, even when the discharge itself
+took place far outside U.S. waters, and each case names the ship. Most such cases begin with a
+crew member reporting the discharges; an analysis of 100 APPS prosecutions from 1993 to 2017
+credited whistleblowers with 76\% of them \citep{kkc2018}. The convicted ships were therefore
+seldom selected because of anything they did on AIS, which makes them a fair test of whether AIS
+behaviour reveals the offence.
+
+This question arose from earlier work in the same programme. The TARS framework
+\citep{miranda2026tars} uses AIS anomalies to decide which ships receive a satellite check for oil,
+and the WAKE evaluation \citep{miranda2026wake} tested such anomaly detectors against vessels
+involved in oil-related incidents, which are mostly accidents. Deliberate discharge is a different
+case, since the ship has a motive to conceal what it does. To address this gap, this paper
+presents \textbf{TRACE} (Trajectories Reviewed Against Court Evidence), a matched comparison of
+the AIS-off behaviour of ships convicted of oily-waste offences in U.S. courts with that of
+comparable ships that were not. Two research questions follow:
+\begin{itemize}
+    \item \textbf{RQ1:} Did ships later convicted of oily-waste offences switch off AIS more often,
+          in the months before they were caught, than ships of the same class that called at a U.S.
+          port in the same month and spent a similar time at sea?
+    \item \textbf{RQ2:} If AIS-off events were used as a flag for possible discharge offences, what
+          share of offenders would be flagged, and what share of flagged ships would be offenders?
+\end{itemize}
+The principal contributions are as follows:
+\begin{itemize}
+    \item \textbf{Court-Evidence Case Set:} 56 commercial ships convicted of oily-waste offences
+          under APPS, compiled from every available Environmental Crimes Section bulletin from
+          2013 to 2026, of which 47 were identified in global AIS records.
+    \item \textbf{Matched Comparison against Proven Offenders:} to the best of the authors'
+          knowledge, the first comparison of AIS disabling between court-convicted oil dischargers
+          and matched ordinary ships, with the analysis fixed before any outcome was pulled.
+    \item \textbf{Size of the Signal:} evidence that most convicted ships did not switch AIS off,
+          that the difference from matched ships is small and uncertain (rate ratio 2.2, 95\% CI
+          0.28--5.2), and that a few offenders went dark for long periods.
+    \item \textbf{Operational Reading and Base Rate:} the share of offenders that an AIS-off flag
+          would catch, the share of flagged ships that would be offenders, and the base rate of
+          AIS-off events among ordinary ships calling at U.S. ports.
+\end{itemize}
+
+The remainder of this paper is organised as follows. Section~\ref{sec:related} reviews related
+work. Section~\ref{sec:data} describes the court cases and AIS data, and
+Section~\ref{sec:method} the matched comparison. Section~\ref{sec:results} presents the results,
+Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limits} sets out the limitations,
+and Section~\ref{sec:conclusion} concludes.
+
+%% ---------------------------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+
+\subsection{AIS Disabling and Dark Vessels}
+
+AIS was designed for collision avoidance, and its data carry gaps, errors and deliberate
+manipulation \citep{emmens2021,androjna2021}. Maritime anomaly detection has long used AIS to flag
+unusual behaviour \citep{riveiro2018,wolsing2022}, and AIS gaps are among the simplest such
+signals. \citet{mazzarella2017} proposed a method to identify intentional on-off switching from
+the pattern of reception, and \citet{welch2022} built a global dataset of AIS disabling in
+commercial fisheries from the Global Fishing Watch processing of satellite and terrestrial AIS
+\citep{kroodsma2018}. These studies establish where and how often vessels go dark. Their link to
+wrongdoing rests on where the gaps occur, for example near contested boundaries or transshipment
+hot spots, and not on a set of vessels known to have offended.
+
+\subsection{Satellite and AIS Evidence for Discharge Enforcement}
+
+Synthetic aperture radar shows oil slicks at sea, and AIS can place a ship at the head of a slick.
+\citet{liu2021} traced illegal discharges in the Bohai Sea in this way, and long-running aerial
+surveillance programmes have recorded trends in observed discharges in the North Sea
+\citep{carpenter2007,carpenter2018}. \citet{zhang2024} examined the evidentiary challenges of using
+such satellite evidence to enforce discharge standards on the high seas. In each case the starting
+point is a slick. The present paper starts from the other end, with ships proven to have
+discharged, and asks whether their AIS records would have marked them out.
+
+\subsection{Enforcement under APPS}
+
+APPS gives effect in U.S. law to the MARPOL annexes, including the Annex~I rules on oil
+\citep{apps_statute,marpol}. Most prosecutions of foreign ships concern a false Oil Record Book
+presented at a U.S. port, together with obstruction or conspiracy charges, and are reported in the
+monthly bulletins of the Department of Justice Environmental Crimes Section \citep{doj_bulletins}.
+Whistleblowers have been credited with most of these cases \citep{kkc2018}. Table~\ref{tab:prior}
+places TRACE beside the closest previous studies.
+
+\begin{table}[t]
+\centering
+\caption{TRACE and the closest previous studies.}
+\label{tab:prior}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\toprule
+\textbf{Study} & \textbf{What is examined} & \textbf{Ground truth of wrongdoing} & \textbf{Comparison group} \\
+\midrule
+\citet{mazzarella2017} & Detection of intentional AIS on-off switching & Not linked to proven offences & Not applicable \\
+\citet{welch2022} & Global AIS disabling in commercial fisheries & Inferred from location of gaps & Fishing activity without gaps \\
+\citet{liu2021} & Tracing discharges from slicks to ships with SAR and AIS & Slicks seen in imagery & None \\
+\citet{dong2022} & Global map of oil slicks from Sentinel-1 & Slicks seen in imagery & Natural seepage \\
+\citet{zhang2024} & Evidentiary use of satellite data in discharge enforcement & Legal analysis & Not applicable \\
+TRACE (this study) & AIS disabling before detection & 56 ships convicted in U.S. courts; 27 compared & Ten ships per case, same class, same U.S. port area and month, similar time at sea \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%% ---------------------------------------------------------------------------------------
+\section{Data}
+\label{sec:data}
+
+\subsection{Court Cases}
+\label{sec:cases}
+
+Cases were taken from the Environmental Crimes Section bulletins \citep{doj_bulletins}, which
+summarise each federal environmental prosecution at its indictment, plea, trial and sentencing.
+Every issue that could be retrieved from August 2013 to September 2026 was read: the monthly PDF
+issues from August 2013 to April 2023 and the web issues from December 2020 onwards. The issues for
+January to July 2013 were not included, and those for September to December 2015 are no longer
+available from the Department of Justice. From each issue, every case summary that mentioned APPS,
+an Oil Record Book, or oily, bilge or sludge waste was extracted, the summaries were grouped by
+ship, and the date of the Coast Guard inspection or boarding that began the case was taken from
+the text where it was given.
+
+A ship was included if it was a commercial ship of the kind that calls at U.S. ports from abroad
+(cargo ships, bulk carriers, tankers, container ships, car carriers, reefers and a Great Lakes
+bulk carrier), if the case concerned oily waste, and if the detection took place from 2012
+onwards. Cruise ships, fishing vessels, cases concerning only garbage or air emissions, and cases
+detected before 2012 were excluded. The result was 56 ships, of which two were not named in the
+bulletins (Table~\ref{tab:flow}).
+
+\subsection{Identification in AIS Records}
+\label{sec:ident}
+
+Each named ship was searched for in the vessel identity records of the Global Fishing Watch
+application programming interface \citep{gfw_api}, which combine self-reported AIS identities with
+registry records, so that ships could also be found under former names. A ship was accepted when
+exactly one identity, grouped by IMO number, had been transmitting at the time of detection and
+had a port visit at a U.S. port (including Guam, Puerto Rico and the U.S. Virgin Islands) near the
+detection date. This port visit, the U.S. arrival at which the ship was caught, is the anchor date
+used throughout. Forty ships were identified in this way from their name alone, and seven more
+once the IMO number was taken from the identity record or the detection date was corrected from
+the bulletin text. Seven could not be found under any name tried.
+
+\subsection{AIS-Off Events}
+\label{sec:events}
+
+AIS-off and loitering events were taken from the same source \citep{gfw_api}. Global Fishing Watch
+records every AIS gap longer than six hours and marks a gap as possible intentional disabling only
+if it lasts at least 12~h, begins at least 50 nautical miles from shore, and begins where
+satellite reception exceeds 10 positions per day, with the vessel having at least 14 satellite
+positions in the preceding 12~h \citep{gfw_caveats}. Only gaps marked in this way are used here.
+Loitering events are periods in which a single vessel averages less than 2~knots at least 20
+nautical miles from shore \citep{gfw_caveats}.
+
+The intentional AIS-off events begin on 1 January 2017. Queries of the same source returned no
+such events anywhere in December 2016 and \num{1550} in the first ten days of January 2017,
+whereas loitering and port-visit events are available from 2012. Ships whose 180-day window began
+before 2017 therefore could not be measured on the main outcome. This removed 19 of the 47
+identified ships, all detected between 2012 and 2016 (Fig.~\ref{fig:timeline}), and left 28.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_timeline.pdf}
+\caption{Commercial ships convicted of oily-waste offences under APPS, by year of the U.S.
+detection, and what became of each in the analysis. Ships detected before 2017 could not be
+compared, since intentional AIS-off events in the Global Fishing Watch records begin on 1 January
+2017.}
+\label{fig:timeline}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{From court cases to the matched sets used in the comparison.}
+\label{tab:flow}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Step} & \textbf{Ships} \\
+\midrule
+Commercial ships with an oily-waste APPS case, detected 2012 to 2025 & 56 \\
+\quad Ship not named in the bulletins & $-2$ \\
+\quad Not found in the AIS identity records & $-7$ \\
+Identified in AIS records, with a U.S. arrival at detection & 47 \\
+\quad 180-day window beginning before 1 January 2017 & $-19$ \\
+Eligible for the comparison & 28 \\
+\quad Fewer than five matched ships available & $-1$ \\
+\textbf{Matched sets analysed} & \textbf{27} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Window}
+\label{sec:window}
+
+Each ship was observed for the 180 days that ended at its anchor date, the U.S. port arrival at
+which it was caught. Days at sea were the 180 days less the time spent in port visits of medium or
+high confidence \citep{gfw_caveats}. The bulletins seldom give the full period of the offence, and
+some give only the year of detection; a fixed window ending at the arrival is the period most
+likely to overlap the discharges recorded in the falsified Oil Record Book.
+
+\subsection{Matched Controls}
+\label{sec:controls}
+
+Each convicted ship was compared with ten ordinary ships. The pool for a convicted ship consisted
+of foreign-flag ships of the same Global Fishing Watch vessel class, cargo or other non-fishing
+(a class that holds most tankers), that had a high-confidence port visit in the U.S. exclusive
+economic zone within 15 days of the convicted ship's anchor date. Convicted ships were removed from
+every pool. Forty ships were drawn at random from the pool, and the ten closest to the convicted
+ship in the logarithm of days at sea in their own 180-day window were kept. A control's anchor
+date was its own U.S. port visit. Matching on days at sea controls for exposure, since a ship
+observed at sea for longer has more chances to log an event; the same idea was central to WAKE
+\citep{miranda2026wake} and follows the general logic of matched comparisons in observational
+studies \citep{rosenbaum1983,stuart2010}. A convicted ship with fewer than five usable controls was
+dropped.
+
+\subsection{Outcomes}
+\label{sec:outcomes}
+
+The primary outcome was the number of intentional AIS-off events beginning in the window, per 30
+days at sea. Two secondary outcomes were examined: the share of time at sea spent inside such
+events, and the number of loitering events per 30 days at sea.
+
+\subsection{Statistical Analysis}
+\label{sec:stats}
+
+Within each matched set, the convicted ship was ranked against its controls, with ties averaged
+and the rank scaled from 0 to 1. The mean of these ranks is the area under the curve (AUC), which
+is 0.5 when convicted ships are indistinguishable from their controls. Its significance was
+assessed by a permutation test in which the convicted ship's label was moved at random within each
+set, with \num{10000} permutations and two-sided $p$ values. The rate ratio was the mean rate of
+the convicted ships divided by the mean of the control means, with a 95\% interval from
+\num{2000} bootstrap resamples of matched sets. The share of convicted ships with at least one
+AIS-off event was also compared with the share of controls.
+
+The reading of the result was fixed in advance. A rate ratio of 3 or more with an interval above 1
+would indicate a moderate or larger signal; a point estimate between 1.5 and 3, or an interval
+that included 1 alongside a larger estimate, would indicate a possible but unproven signal; and a
+point estimate below 1.5 would indicate a low signal or none.
+
+\subsection{Analysis Plan and Order of Work}
+\label{sec:plan}
+
+The work proceeded in three steps, recorded in the project repository. First, the case set and the
+identification of ships were built using only identity records and port visits, so that no
+convicted ship's AIS-off or loitering events were seen. Second, the power of the comparison was
+estimated from a random sample of 130 ordinary foreign-flag ships of the cargo class that called
+at U.S. ports between 2018 and 2024, again without the convicted ships' outcomes. Third, the
+comparison set out above, including the reading rule, was written down and committed to the
+repository before the outcomes were pulled. Because the second step showed that a confirmatory test
+would be underpowered, the comparison is reported as exploratory.
+
+%% ---------------------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Sample}
+\label{sec:sample}
+
+Of the 28 eligible ships, one reefer had fewer than five controls and was dropped, leaving 27
+matched sets with 270 controls. Fourteen convicted ships were in the cargo class and 13 in the
+other non-fishing class, which includes the tankers. Their U.S. arrivals fell between July 2017
+and January 2025, and their locations are shown in Fig.~\ref{fig:map}. The median time at sea in
+the window was 104.2 days for convicted ships and 108.9 days for controls.
+
+\subsection{Main Comparison}
+\label{sec:main}
+
+Four of the 27 convicted ships (14.8\%) had at least one intentional AIS-off event in the 180 days
+before the arrival at which they were caught, against 21 of the 270 controls (7.8\%)
+(Table~\ref{tab:main}). Expressed as a rate, convicted ships logged 0.080 events per 30 days at
+sea and controls 0.036, a rate ratio of 2.2 with a 95\% interval of 0.28 to 5.2. The AUC was 0.54
+($p = 0.17$). The share of time at sea spent dark gave a similar picture, and loitering showed no
+difference by rank (AUC 0.52, $p = 0.70$). The mean loitering rate of convicted ships was lower
+than that of controls, but this came from a few controls that loitered heavily and is not reflected
+in the ranks.
+
+\begin{table}[t]
+\centering
+\caption{Convicted ships against matched controls in the 180 days before the U.S. arrival (27
+matched sets, 270 controls). Rates are per 30 days at sea. The rate ratio interval is a 95\%
+bootstrap interval over matched sets; $p$ is from a two-sided within-set permutation test.}
+\label{tab:main}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Outcome} & \textbf{Convicted} & \textbf{Controls} & \textbf{Rate ratio (95\% CI)} & \textbf{AUC} & $\boldsymbol{p}$ \\
+\midrule
+Ships with $\geq$1 AIS-off event & 4/27 (14.8\%) & 21/270 (7.8\%) & -- & -- & -- \\
+AIS-off events (primary) & 0.080 & 0.036 & 2.2 (0.28--5.2) & 0.54 & 0.17 \\
+Share of time at sea dark & 0.69\% & 0.27\% & 2.5 (0.13--10.1) & 0.54 & 0.17 \\
+Loitering events & 1.35 & 2.30 & 0.59 (0.39--0.82) & 0.52 & 0.70 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In 23 of the 27 sets the convicted ship had no AIS-off event, and in 10 of those 23 none of its
+controls had one either (Fig.~\ref{fig:sets}). The distribution of events among
+controls was close to that among the random sample of ordinary ships used for the power estimate,
+in which 92.2\% had no intentional AIS-off event in a year; among the controls here, 249 of 270
+(92.2\%) had none in 180 days.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig3_sets.pdf}
+\caption{AIS-off events per 30 days at sea in the 180 days before the U.S. arrival, for each
+convicted ship and its ten matched controls. Sets are ordered by the convicted ship's rate.
+Controls with no event overlap at zero.}
+\label{fig:sets}
+\end{figure}
+
+\subsection{The Four Ships That Went Dark}
+\label{sec:four}
+
+The four convicted ships with AIS-off events differed widely (Table~\ref{tab:four},
+Fig.~\ref{fig:map}). The tanker Kriti Ruby, which was caught when it arrived at Sewaren, New Jersey, with a cargo of
+gasoline in September 2022, stopped transmitting in the mid-North Atlantic on 11 April 2022 and was dark for
+345~h, about 14 days, reappearing about \num{4500}~km away. The tanker Evridiki, caught in
+Delaware Bay in March 2019, had four events off West and Central Africa, one lasting 105~h, in the
+five months before its arrival. The two events of Ridgebury Alexandra Z began within a few kilometres of each
+other in the western Gulf of Mexico, at implied speeds below 2~knots, which is consistent with a nearly
+stationary tanker; its detection date is known only to the year, so these events may lie before or
+after the period of the offence. The bulk carrier Good Heart had a single 18~h event off the
+northeastern coast of North America four months before it was caught at Corpus Christi.
+
+\begin{table}[t]
+\centering
+\caption{The four convicted ships with intentional AIS-off events in the 180 days before detection.
+Positions are where each event began. kn is the implied speed in knots, the distance between the last position
+before and the first position after the gap, divided by its duration.}
+\label{tab:four}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}r>{\raggedright\arraybackslash}p{0.24\linewidth}r@{}}
+\toprule
+\textbf{Ship (class)} & \textbf{U.S. arrival} & \textbf{Event start} & \textbf{Hours} & \textbf{Where it began} & \textbf{kn} \\
+\midrule
+Kriti Ruby (tanker) & Sewaren, NJ, 14 Sep 2022 & 11 Apr 2022 & 345.4 & Mid-North Atlantic, 46.3$^\circ$N 25.0$^\circ$W & 7.1 \\
+\midrule
+Evridiki (tanker) & Delaware Bay, 10 Mar 2019 & 1 Oct 2018 & 16.5 & Off Angola, 15.5$^\circ$S 9.5$^\circ$E & 12.3 \\
+ & & 15 Feb 2019 & 105.0 & Gulf of Guinea, 2.2$^\circ$N 0.9$^\circ$E & 5.5 \\
+ & & 20 Feb 2019 & 16.3 & Gulf of Guinea, 3.5$^\circ$N 5.6$^\circ$E & 0.0 \\
+ & & 25 Feb 2019 & 14.6 & Eastern Atlantic, 2.4$^\circ$N 11.7$^\circ$W & 12.9 \\
+\midrule
+Ridgebury Alexandra Z (tanker) & Galveston area, TX, 15 Nov 2017$^{a}$ & 25 Oct 2017 & 16.1 & W. Gulf of Mexico, 24.9$^\circ$N 93.1$^\circ$W & 1.7 \\
+ & & 7 Nov 2017 & 17.0 & W. Gulf of Mexico, 25.0$^\circ$N 93.1$^\circ$W & 1.1 \\
+\midrule
+Good Heart (bulk carrier) & Corpus Christi, TX, 29 Apr 2023 & 23 Dec 2022 & 18.1 & South of Nova Scotia, 40.6$^\circ$N 63.3$^\circ$W & 6.9 \\
+\bottomrule
+\multicolumn{6}{@{}l}{\scriptsize $^{a}$ Detection known only to the year; the anchor is the nearest U.S. arrival.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_map.pdf}
+\caption{U.S. arrivals at which the 27 convicted ships were caught, and where the AIS-off events of
+the four ships that went dark began. Marker size is proportional to the hours dark. The arrival of
+Kota Harum in the western Pacific (Northern Mariana Islands) lies outside the map. Land outlines from Natural Earth \citep{naturalearth}.}
+\label{fig:map}
+\end{figure}
+
+\subsection{AIS-Off Events as a Flag}
+\label{sec:flag}
+
+Treating any AIS-off event in the window as a flag, 14.8\% of convicted ships would have been
+flagged and 7.8\% of matched ordinary ships, a likelihood ratio of 1.9. The share of flagged ships
+that would be offenders depends on how common offending is among ships calling at U.S. ports,
+which is not known. Table~\ref{tab:flag} gives it for a range of assumed rates. Even if one ship in
+five were an offender, about two in three flagged ships would not be, and at an offender rate of
+5\%, fewer than one flagged ship in ten would be an offender.
+
+\begin{table}[t]
+\centering
+\caption{An AIS-off event in the 180 days before arrival, read as a flag for oily-waste offences.
+Sensitivity is the share of convicted ships flagged (4/27); the false-positive rate is the share of
+matched controls flagged (21/270). The share of flagged ships that are offenders is computed for
+assumed offender rates and is illustrative.}
+\label{tab:flag}
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value} \\
+\midrule
+Sensitivity (offenders flagged) & 14.8\% \\
+False-positive rate (ordinary ships flagged) & 7.8\% \\
+Likelihood ratio & 1.9 \\
+\midrule
+Flagged ships that are offenders, if 1\% of ships offend & 1.9\% \\
+\phantom{Flagged ships that are offenders,} if 5\% of ships offend & 9.1\% \\
+\phantom{Flagged ships that are offenders,} if 10\% of ships offend & 17.5\% \\
+\phantom{Flagged ships that are offenders,} if 20\% of ships offend & 32.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Power}
+\label{sec:power}
+
+With 27 matched sets and the base rate observed among ordinary ships, the comparison had about
+24\% power to detect a true rate ratio of 2 and 54\% for a rate ratio of 3, reaching 88\% only at a
+rate ratio of 5 (Fig.~\ref{fig:power}). A before-and-after design, comparing each ship with itself
+after detection, had lower power at every effect size, because most ships have no event in either
+period. The comparison can therefore rule out a very strong tendency to go dark among convicted
+ships, but not a modest one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{fig4_power.pdf}
+\caption{Power of the comparison at $\alpha = 0.05$ with 27 convicted ships (24 for the
+before-and-after design) and ten controls each, simulated from 115 ordinary cargo-class ships with AIS in
+the year before and after a U.S. port call. The vertical line marks the observed rate ratio, whose
+95\% interval (0.28--5.2) spans the whole range shown.}
+\label{fig:power}
+\end{figure}
+
+%% ---------------------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why Most Offenders Did Not Go Dark}
+
+The clearest finding is that 23 of the 27 convicted ships had no intentional AIS-off event in the
+six months before they were caught. A plausible reason lies in how the offence is committed and
+how it is detected. Bypassing an oily water separator does not require a ship to leave its route,
+and in the open ocean few observers would link a passing ship to a slick, so a crew has little
+reason to switch AIS off. The offence is concealed in the Oil Record Book, and most cases came to
+light through crew members \citep{kkc2018}, not through any outside observation. Going dark may
+also draw attention that a routine voyage does not.
+
+The few long gaps are nonetheless striking. Kriti Ruby's 14-day absence in the mid-North Atlantic,
+on a voyage that ended with a guilty plea for concealing pollution, is the kind of event that
+risk tools are designed to flag. The data cannot show whether that gap coincided with the
+discharges, since the bulletins do not give the dates of individual discharges.
+
+\subsection{Implications for Risk Scoring and Enforcement}
+
+Within the limits of 27 ships, the results suggest that an AIS-off flag would identify about one
+offender in seven, while flagging close to one ordinary ship in thirteen. At any plausible rate of
+offending, most flagged ships would not be offenders and most offenders would not be flagged. For
+the purpose of finding ships that discharge oily waste, AIS gaps add little to a random choice of
+ships to inspect, and a risk score that weights them heavily would pass over most offenders. This
+does not mean gaps are uninformative for other purposes, such as sanctions evasion or illegal
+fishing, where concealment of the ship's position is itself the aim \citep{welch2022}.
+
+For satellite-based monitoring the implication is different. Slick detection from radar starts
+from the discharge itself \citep{liu2021,dong2022}, and AIS is then used only to name the ship
+nearby. The present results suggest that this direction, from slick to ship, is better suited to
+deliberate discharge than the reverse direction, from unusual AIS behaviour to a suspected
+offence. This agrees with the conclusion of WAKE \citep{miranda2026wake} that AIS anomaly scores
+are better used to choose where to look than as evidence of an event.
+
+%% ---------------------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+
+\subsection{Sample Size}
+Only 27 ships could be compared. The interval for the rate ratio is wide, and the comparison could
+miss a modest real difference (Section~\ref{sec:power}). The result is evidence against a strong
+tendency of offenders to go dark, not evidence that there is no difference at all.
+
+\subsection{Data Coverage}
+Intentional AIS-off events are available only from 2017, which removed 19 identified ships, and
+seven ships could not be found in the AIS identity records. Global Fishing Watch marks a gap as
+intentional only if it begins at least 50 nautical miles from shore in good reception
+\citep{gfw_caveats}, so shorter gaps, gaps near the coast and gaps in poorly covered waters are not
+counted, for convicted ships and controls alike.
+
+\subsection{Detection Dates and Windows}
+For 13 of the 28 eligible ships the detection date could be placed only to the year, and the anchor
+is then the U.S. arrival nearest an approximate date (Table~\ref{tab:cases}). The fixed 180-day window
+may miss part of an offence that ran for longer, or include time before it began.
+
+\subsection{Undetected Offenders among the Controls}
+Ships that discharge illegally but were never caught may be among the controls. This would make
+the two groups more alike and bias the comparison towards no difference.
+
+\subsection{Case Compilation}
+The cases were extracted from the bulletin text by script under written rules and reviewed against
+the case summaries with AI assistance; no second, independent coder checked them. Every case, the
+defendants named in it and the bulletin issues in which it appears are listed in the repository, so
+that the extraction can be checked.
+
+\subsection{Pre-Specification}
+The comparison was fixed before the outcomes were pulled, but it was designed after the pilot and
+power analysis had shown that a full confirmatory test would be underpowered. It is therefore
+reported as exploratory.
+
+%% ---------------------------------------------------------------------------------------
+\section{Conclusion and Future Scope}
+\label{sec:conclusion}
+
+\subsection{Future Scope}
+
+Three directions follow. First, court records give the dates and places of individual discharges
+for some cases, and comparing these with AIS gaps would show whether going dark coincides with the
+discharge itself. Second, cases from other jurisdictions in which ships were convicted on aerial or
+satellite evidence would enlarge the sample, although such ships were selected by surveillance and
+would test a different question. Third, linking radar-detected slicks to AIS tracks for the ships
+in this study would show how often their discharges were visible from space.
+
+\subsection{Conclusion}
+
+This paper presented TRACE, a comparison of the AIS behaviour of 27 ships convicted in U.S. courts
+of oily-waste offences with that of 270 matched ordinary ships. In the six months before they were
+caught, 4 of the convicted ships (14.8\%) had an intentional AIS-off event, against 7.8\% of the
+matched ships, a rate ratio of 2.2 with a 95\% interval of 0.28 to 5.2 that does not exclude no
+difference. Most convicted ships, 23 of 27, did not switch AIS off at all, although one tanker was
+dark for 14 days in the mid-Atlantic. Read as a flag, an AIS-off event would catch about one
+offender in seven and, at a 5\% rate of offending, would be right for fewer than one flagged ship in
+ten. AIS gaps are therefore a weak indicator of deliberate oil discharge, and the detection of such
+discharges is better served by evidence of the discharge itself.
+
+%% ---------------------------------------------------------------------------------------
+\section*{Data Availability}
+
+The case list with its bulletin sources, the vessel identifications, the matched sets, the
+analysis plan committed before the outcomes were pulled, the power simulation and the code that
+reproduces every table and figure are available at
+\url{https://github.com/a-student-for-life/TRACE}. Event and identity data derived from Global
+Fishing Watch \citep{gfw_api} are used under its non-commercial terms (CC BY-NC 4.0). The
+Environmental Crimes Section bulletins \citep{doj_bulletins} are publicly available from the U.S.
+Department of Justice.
+
+\section*{Author Contributions}
+
+Janice Miranda led the conceptualization, methodology development, compilation of the case set and
+vessel identification, software development, investigation, data curation, formal and statistical
+analysis, validation, visualization, and manuscript drafting and editing. Amiya Tripathy provided
+academic and research supervision, methodological guidance, validation, and critical review and
+editing of the manuscript. All authors reviewed and approved the final manuscript.
+
+\section*{Declaration of Competing Interest}
+
+The authors declare that there are no known competing financial interests or personal relationships
+that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process}
+
+During the preparation of this work the first author used Claude Opus 5.5 (Anthropic) to assist
+with extracting the cases from the bulletins under written rules, identifying the ships in the AIS
+records, writing the data-processing and analysis code, and drafting the manuscript. After using
+this tool, the authors reviewed and edited the content as needed and take full responsibility for
+the content of the published article.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or
+not-for-profit sectors.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{trace}
+
+%% ---------------------------------------------------------------------------------------
+\appendix
+\section{Supplementary Table}
+\label{app:tables}
+
+\begin{table}[h]
+\centering
+\caption{The 28 eligible convicted ships. Class as recorded by Global Fishing Watch (other
+non-fishing includes tankers). Date precision is that of the detection date in the bulletins; for
+year-only dates the anchor is the U.S. arrival nearest an approximate date. Events and hours are
+intentional AIS-off events in the 180 days before the anchor; the last column counts the matched
+controls (of ten) with at least one such event.}
+\label{tab:cases}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllrrrrl@{}}
+\toprule
+\textbf{Ship} & \textbf{IMO} & \textbf{Class} & \textbf{Anchor} & \textbf{Date} & \textbf{Days} & \textbf{AIS-off} & \textbf{Hours} & \textbf{Controls} \\
+ & & & & \textbf{precision} & \textbf{at sea} & \textbf{events} & \textbf{dark} & \textbf{with event} \\
+\midrule
+Nicos I.V. & 9103843 & Other non-fishing & 2017-07-08 & year & 57.2 & 0 & 0.0 & 2 \\
+Ridgebury Alexandra Z & 9439785 & Other non-fishing & 2017-11-15 & year & 78.6 & 2 & 33.2 & 1 \\
+Nave Cielo & 9301976 & Other non-fishing & 2017-12-09 & month & 104.2 & 0 & 0.0 & 0 \\
+Ocean Princess & 9245196 & Cargo & 2017-12-30 & year & 104.7 & 0 & 0.0 & 2 \\
+Sea Faith & 9258674 & Other non-fishing & 2018-01-26 & year & 82.9 & 0 & 0.0 & 1 \\
+Achilleus & 9228021 & Cargo & 2018-09-01 & year & 96.5 & 0 & 0.0 & 0 \\
+CMA CGM Amazon & 9706308 & Cargo & 2019-01-10 & day/month & 133.6 & 0 & 0.0 & 1 \\
+Zao Galaxy & 9566150 & Other non-fishing & 2019-02-11 & year & 118.3 & 0 & 0.0 & 2 \\
+Nederland Reefer & 9015199 & Carrier (reefer) & 2019-02-21 & year & \multicolumn{4}{l}{Excluded: fewer than five controls} \\
+Evridiki & 9318137 & Other non-fishing & 2019-03-10 & day/month & 151.3 & 4 & 152.4 & 1 \\
+Pac Antares & 9262962 & Cargo & 2019-04-20 & year & 114.8 & 0 & 0.0 & 0 \\
+Algoma Strongfield & 9613953 & Cargo & 2019-05-29 & year & 56.8 & 0 & 0.0 & 1 \\
+Topaz Express & 9552800 & Other non-fishing & 2019-07-08 & year & 135.8 & 0 & 0.0 & 2 \\
+Kota Harum & 9238636 & Cargo & 2019-10-10 & day/month & 129.4 & 0 & 0.0 & 0 \\
+Diamond Queen & 9642136 & Cargo & 2019-10-26 & year & 126.3 & 0 & 0.0 & 0 \\
+Protefs & 9286633 & Cargo & 2020-06-09 & day/month & 123.4 & 0 & 0.0 & 0 \\
+Gannet Bulker & 9441300 & Cargo & 2021-03-13 & day/month & 133.0 & 0 & 0.0 & 2 \\
+Joanna & 9279111 & Other non-fishing & 2021-04-16 & day/month & 96.2 & 0 & 0.0 & 1 \\
+Clipper Saturn & 9699517 & Other non-fishing & 2021-10-28 & day/month & 90.5 & 0 & 0.0 & 0 \\
+Galissas & 9397781 & Other non-fishing & 2022-02-20 & day/month & 73.4 & 0 & 0.0 & 1 \\
+Longshore & 9450806 & Cargo & 2022-02-22 & month & 109.8 & 0 & 0.0 & 0 \\
+Donald & 9273791 & Cargo & 2022-05-30 & day/month & 96.6 & 0 & 0.0 & 0 \\
+Swift Winchester & 9470909 & Other non-fishing & 2022-08-13 & day/month & 129.3 & 0 & 0.0 & 1 \\
+Kriti Ruby & 9391282 & Other non-fishing & 2022-09-14 & day/month & 121.3 & 1 & 345.4 & 0 \\
+PS Dream & 9358307 & Other non-fishing & 2023-03-22 & year & 96.1 & 0 & 0.0 & 0 \\
+Good Heart & 9669380 & Cargo & 2023-04-29 & day/month & 87.7 & 1 & 18.1 & 1 \\
+Suhar & 8509399 & Cargo & 2023-08-26 & day/month & 89.8 & 0 & 0.0 & 1 \\
+MSC Samira III & 9434462 & Cargo & 2025-01-26 & year & 74.1 & 0 & 0.0 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}

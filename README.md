@@ -15,9 +15,10 @@ Follow-up to [WAKE](https://github.com/a-student-for-life/WAKE).
 | Stage | State |
 | --- | --- |
 | 0. Pilot | Done 15 Nov 2026: conditional go (`pilot/PILOT_REPORT.md`) |
-| A. Case table from court records | Next |
-| Analysis plan (`ANALYSIS_PLAN.md`) | Written and approved before any outcome is pulled |
-| B. Controls, matching, outcomes | After the plan |
+| A. Case table from court records | Done: `data/cases.csv` (56 ships, bulletin sources) |
+| First-look plan | `FIRST_LOOK_PLAN.md`, committed before outcomes were pulled |
+| Matched comparison | Done: `pilot/FIRST_LOOK_RESULTS.md` |
+| Manuscript | `paper/` (build: pdflatex, bibtex, pdflatex, pdflatex; figures from `paper/make_paper_assets.py`) |
 
 ## Global Fishing Watch API use
 

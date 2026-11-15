@@ -1,0 +1,180 @@
+{
+ "funnel": {
+  "Analysed": 27,
+  "Excluded (fewer than 5 controls)": 1,
+  "Identified; window before 2017": 19,
+  "Not found in GFW": 7,
+  "Ship not named": 2
+ },
+ "n_cases": 27,
+ "n_controls": 270,
+ "cases_any": 4,
+ "controls_any": 21,
+ "dist_cases_0_1_2_3plus": [
+  23,
+  2,
+  1,
+  1
+ ],
+ "dist_controls_0_1_2_3plus": [
+  249,
+  12,
+  7,
+  2
+ ],
+ "sensitivity": 0.1481,
+ "false_positive_rate": 0.0778,
+ "likelihood_ratio": 1.9,
+ "ppv": {
+  "0.01": 0.0189,
+  "0.05": 0.0911,
+  "0.1": 0.1747,
+  "0.2": 0.3226
+ },
+ "case_sea_days_median": 104.2,
+ "control_sea_days_median": 108.85,
+ "case_classes": {
+  "cargo": 14,
+  "other_non_fishing": 13
+ },
+ "anchor_years": {
+  "2020": 1,
+  "2019": 8,
+  "2018": 2,
+  "2017": 4,
+  "2021": 3,
+  "2022": 5,
+  "2023": 3,
+  "2025": 1
+ },
+ "first_look": {
+  "n_sets": 27,
+  "n_controls": 270,
+  "aisoff_rate": {
+   "auc": 0.537,
+   "perm_p_two_sided": 0.1728,
+   "rate_ratio": 2.22,
+   "rate_ratio_ci95": [
+    0.28,
+    5.2
+   ],
+   "share_cases_any": 0.148,
+   "share_controls_any": 0.078,
+   "case_mean": 0.0795,
+   "control_mean": 0.0358
+  },
+  "aisoff_hours_share": {
+   "auc": 0.537,
+   "perm_p_two_sided": 0.1697,
+   "rate_ratio": 2.54,
+   "rate_ratio_ci95": [
+    0.13,
+    10.14
+   ],
+   "share_cases_any": 0.148,
+   "share_controls_any": 0.078,
+   "case_mean": 0.0069,
+   "control_mean": 0.0027
+  },
+  "loitering_rate": {
+   "auc": 0.524,
+   "perm_p_two_sided": 0.6972,
+   "rate_ratio": 0.59,
+   "rate_ratio_ci95": [
+    0.39,
+    0.82
+   ],
+   "share_cases_any": 0.815,
+   "share_controls_any": 0.774,
+   "case_mean": 1.3499,
+   "control_mean": 2.2995
+  }
+ },
+ "power": {
+  "descriptives": {
+   "ships_sampled": 130,
+   "ships_usable": 115,
+   "share_zero_pre": 0.922,
+   "mean_pre_events": 0.12,
+   "mean_post_events": 0.09,
+   "pre_post_spearman": 0.684
+  },
+  "power": {
+   "1.0": {
+    "power_cross_sectional": 0.05,
+    "power_before_after": 0.048,
+    "mean_auc_cross_sectional": 0.5
+   },
+   "1.5": {
+    "power_cross_sectional": 0.133,
+    "power_before_after": 0.1,
+    "mean_auc_cross_sectional": 0.517
+   },
+   "2.0": {
+    "power_cross_sectional": 0.236,
+    "power_before_after": 0.139,
+    "mean_auc_cross_sectional": 0.529
+   },
+   "3.0": {
+    "power_cross_sectional": 0.54,
+    "power_before_after": 0.314,
+    "mean_auc_cross_sectional": 0.559
+   },
+   "5.0": {
+    "power_cross_sectional": 0.879,
+    "power_before_after": 0.697,
+    "mean_auc_cross_sectional": 0.613
+   }
+  }
+ },
+ "dark_events": [
+  [
+   9.5198,
+   -15.4812,
+   "EVRIDIKI",
+   16.475
+  ],
+  [
+   0.858,
+   2.217,
+   "EVRIDIKI",
+   105.03805555555556
+  ],
+  [
+   5.5661,
+   3.4826,
+   "EVRIDIKI",
+   16.282777777777778
+  ],
+  [
+   -11.6648,
+   2.3703,
+   "EVRIDIKI",
+   14.620277777777778
+  ],
+  [
+   -93.0856,
+   24.9104,
+   "RIDGEBURY ALEXANDRA Z",
+   16.13888888888889
+  ],
+  [
+   -93.0975,
+   24.9488,
+   "RIDGEBURY ALEXANDRA Z",
+   17.031666666666666
+  ],
+  [
+   -24.9879,
+   46.3333,
+   "KRITI RUBY",
+   345.41027777777776
+  ],
+  [
+   -63.3168,
+   40.5684,
+   "GOOD HEART",
+   18.068055555555556
+  ]
+ ]
+}

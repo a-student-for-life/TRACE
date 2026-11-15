@@ -1,0 +1,7 @@
+Highlights
+
+- 56 ships convicted in U.S. courts of oily-waste offences were traced in AIS records
+- 4 of 27 convicted ships went dark before detection, against 7.8% of matched ships
+- Rate ratio of AIS-off events was 2.2, with a 95% interval of 0.28 to 5.2
+- One convicted tanker was dark for 14 days in the mid-Atlantic before its arrival
+- As a flag, AIS-off events would miss about six of every seven offenders
