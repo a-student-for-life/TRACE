@@ -1,0 +1,17 @@
+{
+ "ships": 16,
+ "events_inside": 3,
+ "sea_days_inside": 1336.5,
+ "events_outside": 5,
+ "sea_days_outside": 2303.2,
+ "rate_inside_per30": 0.0673,
+ "rate_outside_per30": 0.0651,
+ "rate_ratio": 1.03,
+ "rate_ratio_ci95": [
+  0.0,
+  3.08
+ ],
+ "bootstrap_resamples_with_outside_events": 1986,
+ "ships_with_inside_event": 1,
+ "ships_with_outside_event": 4
+}
