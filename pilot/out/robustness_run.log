@@ -1,0 +1,146 @@
+A ['SEA FAITH', '2017-03-19', '2017-01-01', 5.8, 32.0, 0, 0] []
+A ['LONGSHORE', '2022-02-22', '2021-02-22', 43.9, 185.2, 0, 0] []
+PROTEFS case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 2966/10000, month 2966/150000; this run: 15 network calls, 25 cache hits
+TOPAZ EXPRESS case all-gaps 0 ctrl [0, 1, 0, 0, 1, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 2977/10000, month 2977/150000; this run: 26 network calls, 48 cache hits
+DIAMOND QUEEN case all-gaps 0 ctrl [0, 2, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 2988/10000, month 2988/150000; this run: 37 network calls, 71 cache hits
+PAC ANTARES case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 2999/10000, month 2999/150000; this run: 48 network calls, 95 cache hits
+KOTA HARUM case all-gaps 0 ctrl [0, 0, 0, 0, 1, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3010/10000, month 3010/150000; this run: 59 network calls, 118 cache hits
+ACHILLEUS case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3021/10000, month 3021/150000; this run: 70 network calls, 142 cache hits
+EVRIDIKI case all-gaps 4 ctrl [0, 2, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 3 GFW usage (TRACE ledger): today 3032/10000, month 3032/150000; this run: 81 network calls, 165 cache hits
+ZAO GALAXY case all-gaps 0 ctrl [0, 0, 0, 0, 1, 0, 0, 1, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3043/10000, month 3043/150000; this run: 92 network calls, 188 cache hits
+NAVE CIELO case all-gaps 0 ctrl [0, 0, 0, 1, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3054/10000, month 3054/150000; this run: 103 network calls, 211 cache hits
+RIDGEBURY ALEXANDRA Z case all-gaps 0 ctrl [0, 0, 1, 1, 1, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3065/10000, month 3065/150000; this run: 114 network calls, 234 cache hits
+GANNET BULKER case all-gaps 0 ctrl [0, 0, 0, 0, 0, 2, 1, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3076/10000, month 3076/150000; this run: 125 network calls, 257 cache hits
+CLIPPER SATURN case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3087/10000, month 3087/150000; this run: 136 network calls, 280 cache hits
+GALISSAS case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 4] | 90d case 0 GFW usage (TRACE ledger): today 3098/10000, month 3098/150000; this run: 147 network calls, 303 cache hits
+KRITI RUBY case all-gaps 1 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3109/10000, month 3109/150000; this run: 158 network calls, 326 cache hits
+SWIFT WINCHESTER case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3120/10000, month 3120/150000; this run: 169 network calls, 349 cache hits
+GOOD HEART case all-gaps 1 ctrl [0, 2, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3131/10000, month 3131/150000; this run: 180 network calls, 373 cache hits
+SUHAR case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 1, 0] | 90d case 0 GFW usage (TRACE ledger): today 3142/10000, month 3142/150000; this run: 191 network calls, 397 cache hits
+CMA CGM AMAZON case all-gaps 0 ctrl [0, 0, 0, 0, 1, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3153/10000, month 3153/150000; this run: 202 network calls, 420 cache hits
+DONALD case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3164/10000, month 3164/150000; this run: 213 network calls, 443 cache hits
+PS DREAM case all-gaps 0 ctrl [0, 1, 0, 0, 0, 0, 0, 0, 2, 0] | 90d case 0 GFW usage (TRACE ledger): today 3175/10000, month 3175/150000; this run: 224 network calls, 466 cache hits
+MSC SAMIRA III case all-gaps 0 ctrl [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 90d case 0 GFW usage (TRACE ledger): today 3186/10000, month 3186/150000; this run: 235 network calls, 489 cache hits
+{
+ "A_offence_period_extended": {
+  "ships": 18,
+  "events_inside": 3,
+  "sea_days_inside": 1386.2,
+  "events_outside": 5,
+  "sea_days_outside": 2520.4,
+  "rate_inside_per30": 0.0649,
+  "rate_outside_per30": 0.0595,
+  "rate_ratio": 1.09,
+  "rate_ratio_ci95": [
+   0.0,
+   3.36
+  ]
+ },
+ "A_extra_ships": [
+  [
+   "SEA FAITH",
+   "2017-03-19",
+   "2017-01-01",
+   5.8,
+   32.0,
+   0,
+   0
+  ],
+  [
+   "LONGSHORE",
+   "2022-02-22",
+   "2021-02-22",
+   43.9,
+   185.2,
+   0,
+   0
+  ]
+ ],
+ "B_all_gaps": {
+  "n_sets": 21,
+  "n_controls": 210,
+  "aisoff_rate": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5323,
+   "rate_ratio": 1.96,
+   "rate_ratio_ci95": [
+    0.0,
+    5.19
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0658,
+   "control_mean": 0.0336
+  },
+  "aisoff_hours_share": {
+   "auc": 0.526,
+   "perm_p_two_sided": 0.5375,
+   "rate_ratio": 2.14,
+   "rate_ratio_ci95": [
+    0.0,
+    11.66
+   ],
+   "share_cases_any": 0.143,
+   "share_controls_any": 0.09,
+   "case_mean": 0.0081,
+   "control_mean": 0.0038
+  },
+  "loitering_rate": {
+   "auc": 0.51,
+   "perm_p_two_sided": 0.895,
+   "rate_ratio": 0.6,
+   "rate_ratio_ci95": [
+    0.39,
+    0.88
+   ],
+   "share_cases_any": 0.81,
+   "share_controls_any": 0.833,
+   "case_mean": 1.2332,
+   "control_mean": 2.0398
+  }
+ },
+ "C_90_day": {
+  "n_sets": 21,
+  "n_controls": 210,
+  "aisoff_rate": {
+   "auc": 0.502,
+   "perm_p_two_sided": 0.905,
+   "rate_ratio": 2.23,
+   "rate_ratio_ci95": [
+    0.0,
+    7.19
+   ],
+   "share_cases_any": 0.048,
+   "share_controls_any": 0.048,
+   "case_mean": 0.0621,
+   "control_mean": 0.0279
+  },
+  "aisoff_hours_share": {
+   "auc": 0.502,
+   "perm_p_two_sided": 0.9056,
+   "rate_ratio": 1.16,
+   "rate_ratio_ci95": [
+    0.0,
+    15.09
+   ],
+   "share_cases_any": 0.048,
+   "share_controls_any": 0.048,
+   "case_mean": 0.0039,
+   "control_mean": 0.0034
+  },
+  "loitering_rate": {
+   "auc": 0.5,
+   "perm_p_two_sided": 1.0,
+   "rate_ratio": Infinity,
+   "rate_ratio_ci95": [
+    null,
+    null
+   ],
+   "share_cases_any": 0.0,
+   "share_controls_any": 0.0,
+   "case_mean": 0.0,
+   "control_mean": 0.0
+  }
+ }
+}
+GFW usage (TRACE ledger): today 3186/10000, month 3186/150000; this run: 235 network calls, 489 cache hits
