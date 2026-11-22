@@ -4,4 +4,4 @@ Highlights
 - Arrival dates and discharge periods were fixed from the court record
 - 3 of 21 convicted ships went dark before detection, against 9.0% of matched ships
 - AIS-off events were no more frequent during discharge periods than outside them
-- Approximate arrival dates had produced a spurious, nominally significant signal
+- Most cases came to light through crew reports, and none through AIS

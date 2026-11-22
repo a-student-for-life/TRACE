@@ -48,9 +48,8 @@ ships (9.0\%), a rate ratio of 2.0 (95\% CI 0--5.2; $p = 0.53$). Second, within 
 AIS-off events were as frequent during the stated discharge period as in the rest of the year
 (ratio 1.0, 95\% CI 0--3.1). The longest gap, 14 days by a tanker in the mid-Atlantic, fell outside
 its discharge period. Fourteen of the 21 cases came to light through crew reports and none through
-AIS. An earlier version with approximate arrival dates gave a nominally significant difference that
-disappeared once the dates were taken from the court record. Oil discharge showed no detectable link
-with AIS disabling.
+AIS. With 21 ships the comparison could detect only large differences: the results rule out a strong
+tendency for offenders to go dark, not any tendency at all.
 \end{abstract}
 
 \begin{keyword}
@@ -117,6 +116,11 @@ research questions follow:
     \item \textbf{RQ3:} If AIS-off events were used as a flag for possible discharge offences, what
           share of offenders would be flagged, and what share of flagged ships would be offenders?
 \end{itemize}
+Because intentional AIS-off events in the public Global Fishing Watch records begin in 2017, only
+ships caught from mid-2017 onwards could be measured: 21 of the 51 convicted ships enter the
+matched comparison, which is powered to detect only large differences. The study is therefore
+designed to bound the signal rather than to estimate it precisely.
+
 The principal contributions are as follows:
 \begin{itemize}
     \item \textbf{Court-Evidence Case Set:} 51 commercial ships convicted of oily-waste offences
@@ -410,6 +414,25 @@ no tip stated in the public record, and one through an oil spill seen in port; n
 aerial or satellite surveillance (Table~\ref{tab:routes}). The convicted ships were therefore not
 selected by their AIS behaviour.
 
+\subsection{What the Comparison Could Detect}
+\label{sec:power}
+
+With 21 matched sets and the base rate observed among ordinary ships, the comparison had about
+22\% power to detect a true rate ratio of 2 and 48\% for a rate ratio of 3, reaching 84\% only at a
+rate ratio of 5 (Fig.~\ref{fig:power}). It would therefore usually detect a very strong tendency to
+go dark among convicted ships, but would often miss a modest one, including a doubling of the rate.
+The results that follow should be read with this in mind: the absence of a detectable difference
+rules out a large effect, not a small one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{fig4_power.pdf}
+\caption{Power of the comparison at $\alpha = 0.05$ with 21 convicted ships and ten controls each,
+simulated from 115 ordinary cargo-class ships with AIS in the year before a U.S. port call. The
+vertical line marks the observed rate ratio.}
+\label{fig:power}
+\end{figure}
+
 \subsection{Main Comparison}
 \label{sec:main}
 
@@ -418,8 +441,9 @@ before the arrival at which they were caught, against 19 of the 210 controls (9.
 (Table~\ref{tab:main}). Expressed as a rate, convicted ships logged 0.066 events per 30 days at
 sea and controls 0.034, a rate ratio of 2.0 with a 95\% interval from 0 to 5.2; the lower bound is
 zero because resamples that omit the three ships with events have no case events at all. The AUC
-was 0.53 ($p = 0.53$). The upper end of the interval means that the data are hard to reconcile with
-convicted ships going dark more than about five times as often as comparable ships. By the reading rule fixed in advance, a point estimate between 1.5 and 3
+was 0.53 ($p = 0.53$). The data are therefore compatible both with no difference and with a doubled rate, and are hard to
+reconcile only with convicted ships going dark more than about five times as often as comparable
+ships. By the reading rule fixed in advance, a point estimate between 1.5 and 3
 with an interval that includes 1 is a possible but unproven signal; the rank test gives no
 evidence of a difference. The share of time at sea spent dark gave the same picture. Loitering
 showed no difference by rank (AUC 0.51, $p = 0.90$); the mean loitering rate of convicted ships
@@ -460,46 +484,6 @@ convicted ship and its ten matched controls. Sets are ordered by the convicted s
 Controls with no event overlap at zero.}
 \label{fig:sets}
 \end{figure}
-
-\subsection{Corrections Made after the Outcomes Were Known}
-\label{sec:verify}
-
-The comparison was first run on 27 ships, with arrival dates taken as the U.S. arrival nearest an
-approximate detection date. Two corrections followed, each after the outcomes of that version were
-known, and each moved the result towards no difference (Table~\ref{tab:versions}; details in
-\ref{app:corrections}). First, three ships whose convictions did not meet the inclusion rule were
-removed. Second, after the first author compared ten random cases with the court documents and
-found a wrong identity and two wrong dates, every ship that could enter the comparison was checked
-against the court record under the rule in Section~\ref{sec:ident}, committed before any outcome
-for a changed date was pulled: 12 arrival dates were confirmed, 9 were moved, and 3 ships were
-dropped.
-
-The correction mattered most for Ridgebury Alexandra Z, one of the four ships with AIS-off events
-in the 24-set version. Its two events, in the western Gulf of Mexico in late October and early
-November 2017, fell after the arrival at Lake Charles in September 2017 that the court record
-points to, and its corrected window contains none. The nominally significant rank test in the
-24-set version therefore rested partly on events that occurred after the ship was caught.
-
-\begin{table}[t]
-\centering
-\caption{The primary outcome in each version of the comparison. The close-call analysis, specified
-with the date-checking rule, takes the alternative choice for the three ships where the rule left
-a close call.}
-\label{tab:versions}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}cccc@{}}
-\toprule
-\textbf{Version} & \textbf{Sets} & \textbf{$\geq$1 event} & \textbf{Rate ratio} & \textbf{AUC} \\
- & & \textbf{(conv./ctrl.)} & \textbf{(95\% CI)} & \textbf{($p$)} \\
-\midrule
-First run & 27 & 14.8\% / 7.8\% & 2.2 (0.28--5.2) & 0.54 (0.17) \\
-Three non-qualifying cases removed & 24 & 16.7\% / 6.7\% & 2.9 (0.42--6.8) & 0.55 (0.04) \\
-\textbf{Dates checked against the court record (main)} & \textbf{21} & \textbf{14.3\% / 9.0\%} & \textbf{2.0 (0--5.2)} & \textbf{0.53 (0.53)} \\
-Close calls reversed & 22 & 13.6\% / 10.0\% & 1.6 (0--4.2) & 0.52 (0.63) \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection{The Three Ships That Went Dark}
 \label{sec:four}
@@ -657,23 +641,46 @@ With a 90-day window, one convicted ship of 21 (4.8\%) and 10 of 210 controls (4
 AIS-off event; the AUC was 0.50 ($p = 0.91$) and the rate ratio 2.2 (95\% CI 0--7.2), the ratio
 above 1 resting on Evridiki alone.
 
-\subsection{Power}
-\label{sec:power}
+\subsection{Sensitivity to Corrections of the Case Set}
+\label{sec:verify}
 
-With 21 matched sets and the base rate observed among ordinary ships, the comparison had about
-22\% power to detect a true rate ratio of 2 and 48\% for a rate ratio of 3, reaching 84\% only at a
-rate ratio of 5 (Fig.~\ref{fig:power}). It would therefore usually detect a very strong tendency to
-go dark among convicted ships, but would often miss a modest one. The absence of a detectable
-difference rules out a large effect more firmly than a small one.
+The comparison was first run on 27 ships, with arrival dates taken as the U.S. arrival nearest an
+approximate detection date. Two corrections followed, each after the outcomes of that version were
+known, and each moved the result towards no difference (Table~\ref{tab:versions}; details in
+\ref{app:corrections}). First, three ships whose convictions did not meet the inclusion rule were
+removed. Second, after the first author compared ten random cases with the court documents and
+found a wrong identity and two wrong dates, every ship that could enter the comparison was checked
+against the court record under the rule in Section~\ref{sec:ident}, committed before any outcome
+for a changed date was pulled: 12 arrival dates were confirmed, 9 were moved, and 3 ships were
+dropped.
 
-\begin{figure}[t]
+The correction mattered most for Ridgebury Alexandra Z, one of the four ships with AIS-off events
+in the 24-set version. Its two events, in the western Gulf of Mexico in late October and early
+November 2017, fell after the arrival at Lake Charles in September 2017 that the court record
+points to, and its corrected window contains none. The nominally significant rank test in the
+24-set version therefore rested partly on events that occurred after the ship was caught.
+
+\begin{table}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{fig4_power.pdf}
-\caption{Power of the comparison at $\alpha = 0.05$ with 21 convicted ships and ten controls each,
-simulated from 115 ordinary cargo-class ships with AIS in the year before a U.S. port call. The
-vertical line marks the observed rate ratio.}
-\label{fig:power}
-\end{figure}
+\caption{The primary outcome in each version of the comparison. The close-call analysis, specified
+with the date-checking rule, takes the alternative choice for the three ships where the rule left
+a close call.}
+\label{tab:versions}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}cccc@{}}
+\toprule
+\textbf{Version} & \textbf{Sets} & \textbf{$\geq$1 event} & \textbf{Rate ratio} & \textbf{AUC} \\
+ & & \textbf{(conv./ctrl.)} & \textbf{(95\% CI)} & \textbf{($p$)} \\
+\midrule
+First run & 27 & 14.8\% / 7.8\% & 2.2 (0.28--5.2) & 0.54 (0.17) \\
+Three non-qualifying cases removed & 24 & 16.7\% / 6.7\% & 2.9 (0.42--6.8) & 0.55 (0.04) \\
+\textbf{Dates checked against the court record (main)} & \textbf{21} & \textbf{14.3\% / 9.0\%} & \textbf{2.0 (0--5.2)} & \textbf{0.53 (0.53)} \\
+Close calls reversed & 22 & 13.6\% / 10.0\% & 1.6 (0--4.2) & 0.52 (0.63) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 %% ---------------------------------------------------------------------------------------
 \section{Discussion}
@@ -801,8 +808,7 @@ fixed from the court record. In the six months before they were caught, 3 of 21 
 with a 95\% interval from 0 to 5.2 ($p = 0.53$). Within 16 convicted ships, AIS-off events were as
 frequent during the stated discharge period as outside it, and the longest gap, 14 days in the
 mid-Atlantic, ended before the discharges began. Most cases came to light through crew reports,
-and none through AIS. An earlier version with approximate arrival dates showed a nominally
-significant difference that disappeared once the dates were taken from the court record. AIS gaps
+and none through AIS. With 21 ships the comparison could not rule out a modest difference, but it can rule out a strong one. AIS gaps
 showed no detectable link with deliberate oil discharge in these cases, and the detection of such
 discharges is better served by evidence of the discharge itself.
 
