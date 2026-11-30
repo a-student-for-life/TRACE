@@ -5,7 +5,7 @@ Prevent Pollution from Ships (33 U.S.C. §§ 1901–1915), detected 2012 to 2025
 available issue of the U.S. Department of Justice Environmental Crimes Section monthly bulletin
 (August 2013 to September 2026) and checked against DOJ press releases and ENRD case pages.
 
-Companion to: Miranda, J., Tripathy, A. TRACE: Do Ships Convicted of Illegal Oil Discharge Switch
+Companion to: Miranda, J. TRACE: Do Ships Convicted of Illegal Oil Discharge Switch
 Off AIS? (manuscript). Code: https://github.com/a-student-for-life/TRACE
 
 ## Files
