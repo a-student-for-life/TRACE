@@ -41,3 +41,17 @@ criteria: a query without the filter returns the same events as one with it, and
 non-intentional gaps returns none (checked on Evridiki and a control). Part B therefore reproduces
 the main result exactly and is not reported as a separate check. Shorter gaps and gaps near shore
 are not available from the public API, which is stated as a limitation.
+
+## 9. Exact conditional intervals replace the bootstrap (after review)
+
+An external review pointed out that a percentile bootstrap is unreliable with three convicted ships
+with events. The main result is now reported with exact conditional methods stratified by matched
+set (`REVIEW_ANALYSIS_RULE.md`, `pilot/review_exact.py`): conditional logistic regression for the
+binary outcome (main result), and a conditional Poisson model for event counts, which treats a
+ship's events as independent and so understates uncertainty here. The bootstrap intervals remain in
+the versions table. Leave-one-out estimates, a balance table and three redrawn control sets were
+added under the same rule, committed before the redrawn sets' outcomes were pulled.
+
+The review also found an error in the paper: it stated that both corrections (deviations 5 and 6)
+moved the result towards no difference. Deviation 5 moved it away (rate ratio 2.2 to 2.9, p 0.17 to
+0.04); deviation 6 moved it back (2.0, p 0.53). The paper now says so.
