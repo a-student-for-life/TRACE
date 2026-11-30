@@ -1005,7 +1005,8 @@ the same procedure.
 \label{app:order}
 
 Table~\ref{tab:order} lists the commits in the project repository that fix each rule before the
-outcomes it governs were pulled. Times are those recorded by the repository (UTC).
+outcomes it governs were pulled, in the order in which they were made. Each commit can be checked in
+the repository history.
 
 \begin{table}[h]
 \centering
@@ -1013,22 +1014,22 @@ outcomes it governs were pulled. Times are those recorded by the repository (UTC
 \label{tab:order}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}ll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}l@{}}
 \toprule
-\textbf{Step} & \textbf{Commit} & \textbf{Time (2026)} \\
+\textbf{Step} & \textbf{Commit} \\
 \midrule
-Analysis plan and reading rule (\texttt{FIRST\_LOOK\_PLAN.md}) & \texttt{5cef2b4} & 15 Nov 16:21 \\
-First outcomes pulled & \texttt{bb38f26} & 15 Nov 17:06 \\
-Arrival-date rule (\texttt{ANCHOR\_AUDIT\_RULE.md}) & \texttt{1946a5f} & 15 Nov 18:05 \\
-Per-ship date decisions and rule readings & \texttt{d33d692} & 15 Nov 18:08 \\
-Audited outcomes pulled & \texttt{4eb43ae} & 15 Nov 18:26 \\
-Offence-period rule & \texttt{707a191} & 15 Nov 20:50 \\
-Per-ship discharge periods & \texttt{df97817} & 15 Nov 20:51 \\
-Offence-period outcomes pulled & \texttt{2367afc} & 15 Nov 20:52 \\
-Robustness rule & \texttt{5b6e1a9} & 15 Nov 20:55 \\
-Robustness outcomes pulled & \texttt{3fb2f9c} & 15 Nov 21:03 \\
-Review analyses rule (exact tests, balance, redraws) & \texttt{bb19af2} & 30 Nov 07:38 \\
-Review outcomes pulled & \texttt{52fdb52} & 30 Nov 08:41 \\
+Analysis plan and reading rule (\texttt{FIRST\_LOOK\_PLAN.md}) & \texttt{5cef2b4} \\
+First outcomes pulled & \texttt{bb38f26} \\
+Arrival-date rule (\texttt{ANCHOR\_AUDIT\_RULE.md}) & \texttt{1946a5f} \\
+Per-ship date decisions and rule readings & \texttt{d33d692} \\
+Audited outcomes pulled & \texttt{4eb43ae} \\
+Offence-period rule & \texttt{707a191} \\
+Per-ship discharge periods & \texttt{df97817} \\
+Offence-period outcomes pulled & \texttt{2367afc} \\
+Robustness rule & \texttt{5b6e1a9} \\
+Robustness outcomes pulled & \texttt{3fb2f9c} \\
+Review analyses rule (exact tests, balance, redraws) & \texttt{bb19af2} \\
+Review outcomes pulled & \texttt{52fdb52} \\
 \bottomrule
 \end{tabular}
 \end{table}
