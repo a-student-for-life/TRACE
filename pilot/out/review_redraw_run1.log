@@ -1,0 +1,106 @@
+balance done GFW usage (TRACE ledger): today 231/10000, month 3423/150000; this run: 231 network calls, 277 cache hits
+1 PROTEFS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 271/10000, month 3463/150000; this run: 271 network calls, 283 cache hits
+1 TOPAZ EXPRESS [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 317/10000, month 3509/150000; this run: 317 network calls, 289 cache hits
+1 DIAMOND QUEEN [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 359/10000, month 3551/150000; this run: 359 network calls, 295 cache hits
+1 PAC ANTARES [0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0] GFW usage (TRACE ledger): today 419/10000, month 3611/150000; this run: 419 network calls, 301 cache hits
+1 KOTA HARUM [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2] GFW usage (TRACE ledger): today 465/10000, month 3657/150000; this run: 465 network calls, 307 cache hits
+1 ACHILLEUS [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 520/10000, month 3712/150000; this run: 520 network calls, 313 cache hits
+1 EVRIDIKI [4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3] GFW usage (TRACE ledger): today 577/10000, month 3769/150000; this run: 577 network calls, 319 cache hits
+1 ZAO GALAXY [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0] GFW usage (TRACE ledger): today 632/10000, month 3824/150000; this run: 632 network calls, 325 cache hits
+1 NAVE CIELO [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 687/10000, month 3879/150000; this run: 687 network calls, 331 cache hits
+1 RIDGEBURY ALEXANDRA Z [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0] GFW usage (TRACE ledger): today 739/10000, month 3931/150000; this run: 739 network calls, 337 cache hits
+1 GANNET BULKER [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0] GFW usage (TRACE ledger): today 786/10000, month 3978/150000; this run: 786 network calls, 343 cache hits
+1 CLIPPER SATURN [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0] GFW usage (TRACE ledger): today 844/10000, month 4036/150000; this run: 844 network calls, 349 cache hits
+1 GALISSAS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 896/10000, month 4088/150000; this run: 896 network calls, 355 cache hits
+1 KRITI RUBY [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 937/10000, month 4129/150000; this run: 937 network calls, 361 cache hits
+1 SWIFT WINCHESTER [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 977/10000, month 4169/150000; this run: 977 network calls, 367 cache hits
+1 GOOD HEART [1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0] GFW usage (TRACE ledger): today 1019/10000, month 4211/150000; this run: 1019 network calls, 373 cache hits
+1 SUHAR [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1077/10000, month 4269/150000; this run: 1077 network calls, 379 cache hits
+1 CMA CGM AMAZON [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1131/10000, month 4323/150000; this run: 1131 network calls, 386 cache hits
+1 DONALD [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1177/10000, month 4369/150000; this run: 1177 network calls, 392 cache hits
+1 PS DREAM [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1] GFW usage (TRACE ledger): today 1230/10000, month 4422/150000; this run: 1230 network calls, 398 cache hits
+1 MSC SAMIRA III [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2] GFW usage (TRACE ledger): today 1282/10000, month 4474/150000; this run: 1282 network calls, 404 cache hits
+2 PROTEFS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1342/10000, month 4534/150000; this run: 1342 network calls, 410 cache hits
+2 TOPAZ EXPRESS [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0] GFW usage (TRACE ledger): today 1398/10000, month 4590/150000; this run: 1398 network calls, 417 cache hits
+2 DIAMOND QUEEN [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] GFW usage (TRACE ledger): today 1450/10000, month 4642/150000; this run: 1450 network calls, 423 cache hits
+2 PAC ANTARES [0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1514/10000, month 4706/150000; this run: 1514 network calls, 429 cache hits
+2 KOTA HARUM [0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0] GFW usage (TRACE ledger): today 1575/10000, month 4767/150000; this run: 1575 network calls, 435 cache hits
+2 ACHILLEUS [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0] GFW usage (TRACE ledger): today 1635/10000, month 4827/150000; this run: 1635 network calls, 441 cache hits
+2 EVRIDIKI [4, 1, 0, 0, 0, 0, 1, 0, 2, 0, 0] GFW usage (TRACE ledger): today 1704/10000, month 4896/150000; this run: 1704 network calls, 447 cache hits
+2 ZAO GALAXY [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0] GFW usage (TRACE ledger): today 1772/10000, month 4964/150000; this run: 1772 network calls, 453 cache hits
+2 NAVE CIELO [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1826/10000, month 5018/150000; this run: 1826 network calls, 459 cache hits
+2 RIDGEBURY ALEXANDRA Z [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] GFW usage (TRACE ledger): today 1876/10000, month 5068/150000; this run: 1876 network calls, 465 cache hits
+2 GANNET BULKER [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1942/10000, month 5134/150000; this run: 1942 network calls, 471 cache hits
+2 CLIPPER SATURN [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0] GFW usage (TRACE ledger): today 1986/10000, month 5178/150000; this run: 1986 network calls, 477 cache hits
+2 GALISSAS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3] GFW usage (TRACE ledger): today 2030/10000, month 5222/150000; this run: 2030 network calls, 483 cache hits
+2 KRITI RUBY [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2074/10000, month 5266/150000; this run: 2074 network calls, 489 cache hits
+2 SWIFT WINCHESTER [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2115/10000, month 5307/150000; this run: 2115 network calls, 495 cache hits
+2 GOOD HEART [1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2174/10000, month 5366/150000; this run: 2174 network calls, 501 cache hits
+2 SUHAR [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2223/10000, month 5415/150000; this run: 2223 network calls, 507 cache hits
+2 CMA CGM AMAZON [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0] GFW usage (TRACE ledger): today 2291/10000, month 5483/150000; this run: 2291 network calls, 513 cache hits
+2 DONALD [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2332/10000, month 5524/150000; this run: 2332 network calls, 519 cache hits
+2 PS DREAM [0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0] GFW usage (TRACE ledger): today 2382/10000, month 5574/150000; this run: 2382 network calls, 525 cache hits
+2 MSC SAMIRA III [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2424/10000, month 5616/150000; this run: 2424 network calls, 531 cache hits
+3 PROTEFS [0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0] GFW usage (TRACE ledger): today 2469/10000, month 5661/150000; this run: 2469 network calls, 537 cache hits
+3 TOPAZ EXPRESS [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2528/10000, month 5720/150000; this run: 2528 network calls, 543 cache hits
+3 DIAMOND QUEEN [0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0] GFW usage (TRACE ledger): today 2567/10000, month 5759/150000; this run: 2567 network calls, 563 cache hits
+3 PAC ANTARES [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0] GFW usage (TRACE ledger): today 2629/10000, month 5821/150000; this run: 2629 network calls, 569 cache hits
+3 KOTA HARUM [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2684/10000, month 5876/150000; this run: 2684 network calls, 575 cache hits
+3 ACHILLEUS [0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2742/10000, month 5934/150000; this run: 2742 network calls, 581 cache hits
+3 EVRIDIKI [4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2786/10000, month 5978/150000; this run: 2786 network calls, 589 cache hits
+3 ZAO GALAXY [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2831/10000, month 6023/150000; this run: 2831 network calls, 595 cache hits
+3 NAVE CIELO [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0] GFW usage (TRACE ledger): today 2889/10000, month 6081/150000; this run: 2889 network calls, 605 cache hits
+Traceback (most recent call last):
+  File "/home/claude/trace/pilot/review_redraws.py", line 121, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/trace/pilot/review_redraws.py", line 105, in main
+    s = draw(g, name, imo(name), a, case_ids, f"{fl.SEED}-redraw{k}-{name}")
+  File "/home/claude/trace/pilot/review_redraws.py", line 56, in draw
+    pool = fl.control_pool(g, case, exclude | set(ids), rng)
+  File "/home/claude/trace/pilot/first_look.py", line 131, in control_pool
+    b = g.post("/events", [("limit", "100"), ("offset", str(off))], {
+        "datasets": [DATASETS["port_visits"]], "startDate": (a - dt.timedelta(days=15)).isoformat(),
+        "endDate": (a + dt.timedelta(days=15)).isoformat(),
+        "region": {"dataset": "public-eez-areas", "id": US_EEZ}, "confidences": ["4"]})
+  File "/home/claude/trace/trace/gfw.py", line 145, in post
+    resp = self._fetch(url, data=payload.encode())
+  File "/home/claude/trace/trace/gfw.py", line 209, in _fetch
+    with urllib.request.urlopen(req, timeout=60) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 1379, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 1335, in do_open
+    r = h.getresponse()
+  File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1327, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1161, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer

@@ -27,6 +27,7 @@ Attribution (Terms section 3): outputs that use these data must say
 
 from __future__ import annotations
 
+import http.client
 import datetime as dt
 import gzip
 import hashlib
@@ -220,7 +221,7 @@ class GFW:
                     continue
                 detail = e.read().decode(errors="ignore")[:300]
                 raise RuntimeError(f"GFW HTTP {e.code} for {url.split('?')[0]}: {detail}") from e
-            except (urllib.error.URLError, TimeoutError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionResetError, http.client.IncompleteRead) as e:
                 if attempt < MAX_RETRIES:
                     time.sleep(delay)
                     delay *= 2
