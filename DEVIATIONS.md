@@ -1,7 +1,7 @@
 # Deviations from the TRACE study plan
 
-Every departure from the study plan (Claude Doc "TRACE study plan", 15 Nov 2026) and, later,
-from `ANALYSIS_PLAN.md`, with its date and reason. Results are reported whatever they show.
+Every departure from the original study plan (15 Nov 2026, kept outside this repository) and,
+later, from `FIRST_LOOK_PLAN.md`, with its date and reason. Results are reported whatever they show.
 
 | # | Date | Deviation | Reason |
 | --- | --- | --- | --- |

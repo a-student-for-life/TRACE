@@ -14,3 +14,15 @@ data/raw/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Build outputs and release files
+trace_dataset.zip
+paper/figures/*.png
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.pdf

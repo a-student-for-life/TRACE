@@ -148,6 +148,8 @@ def main():
         rd = load_sets(p, key="redraw")
         res["redraws"] = {k: summarise_rate({kk: v for kk, v in rd.items() if kk[0] == k})
                           for k in sorted({kk[0] for kk in rd})}
+        res["redraws_binary"] = {k: summarise_binary({kk: v for kk, v in rd.items() if kk[0] == k})
+                                 for k in sorted({kk[0] for kk in rd})}
     (OUT / "review_exact_results.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 
