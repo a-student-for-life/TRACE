@@ -47,7 +47,7 @@ they were caught, against 19 of 210 matched ships (9.0\%) (conditional odds rati
 discharge period as outside it (rate ratio 1.0, exact 95\% CI 0.16--5.3); all three events inside a
 period came from one ship. The longest gap, 14 days, ended before that tanker's discharges began.
 No case came to light through AIS. By a reading rule fixed in advance, the result is a possible but
-unproven signal: neither test can exclude a doubled rate, and only effects above about six-fold are
+unproven signal: neither test can exclude a twofold effect, and only odds ratios above about six are
 unlikely. AIS-off events were a weak and uncertain marker of deliberate discharge in these cases.
 \end{abstract}
 
@@ -135,8 +135,8 @@ The principal contributions are as follows:
     \item \textbf{Bounds on the Signal:} evidence that most convicted ships did not switch AIS off,
           that no difference from matched ships could be detected (conditional odds ratio 1.7, exact 95\%
           CI 0.29--6.5), and that AIS-off events were no more frequent during discharge periods than
-          outside them (rate ratio 1.0, exact 95\% CI 0.16--5.3), with effects larger than about
-          six-fold unlikely.
+          outside them (rate ratio 1.0, exact 95\% CI 0.16--5.3), with odds ratios above about six
+          unlikely.
     \item \textbf{Operational Reading and a Lesson on Dates:} the share of offenders that an AIS-off
           flag would catch, the base rate of AIS-off events among ordinary ships calling at U.S.
           ports, and evidence that inferring arrival dates from the year of a court case can create
@@ -465,12 +465,14 @@ Three of the 21 convicted ships (14.3\%) had at least one intentional AIS-off ev
 before the arrival at which they were caught, against 19 of the 210 controls (9.0\%)
 (Table~\ref{tab:main}). The exact conditional odds ratio was 1.7 (95\% CI 0.29--6.5, $p = 0.64$);
 Fisher's exact test on the pooled table gave the same estimate ($p = 0.43$). Convicted ships logged
-0.066 events per 30 days at sea and controls 0.034, a ratio of 2.0; the conditional Poisson rate
-ratio was 2.3 (exact 95\% CI 0.77--5.7, $p = 0.13$), but this interval is too narrow, because four
-of the six events belong to one ship. The AUC was 0.53 ($p = 0.53$). By the reading rule fixed in
+0.066 events per 30 days at sea and controls 0.034, a ratio of 2.0. The conditional Poisson rate
+ratio is given in Table~\ref{tab:main} for completeness only: its interval is too narrow, because
+four of the six events belong to one ship. The AUC was 0.53 ($p = 0.53$). By the reading rule fixed in
 advance, a point estimate between 1.5 and 3 with an interval that includes 1 is a possible but
-unproven signal. The data are compatible both with no difference and with a doubled rate, and make
-only an effect larger than about six-fold unlikely. The share of time at sea spent dark gave the
+unproven signal. The data are compatible both with no difference and with a twofold effect, and make
+only an odds ratio above about six unlikely. This bound refers to the odds of having any AIS-off
+event; because only about one ship in ten had one, odds ratios and ratios of proportions are close
+here. The share of time at sea spent dark gave the
 same picture. Loitering showed no difference by rank (AUC 0.51, $p = 0.90$); the mean loitering rate
 of convicted ships was lower than that of controls, but this came from a few controls that loitered
 heavily and is not reflected in the ranks.
@@ -512,6 +514,7 @@ Loitering events & 1.23 & 2.04 & -- & -- & 0.51 (0.90) \\
 \caption{The main estimates with each convicted ship that had an AIS-off event left out in turn.
 Conditional rate ratios are stratified by matched set; the last column is the ratio of mean rates.}
 \label{tab:loo}
+\vspace{4pt}
 \small
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -712,13 +715,22 @@ AIS-off event; the AUC was 0.50 ($p = 0.91$), and the one convicted ship was Evr
 Convicted ships and controls were similar in days at sea, as designed, but not in where they
 arrived (Table~\ref{tab:balance}). Controls arrived more often on the Gulf of Mexico coast and made
 more port calls in the window, and convicted ships were more often registered in the three largest
-open registries. Because ocean region affects both reception and AIS practice, this imbalance is a
-reason for caution in either direction.
+open registries. These differences could bias the estimate. If ships in the largest open
+registries go dark more often for reasons unrelated to discharge, the flag imbalance would push the
+estimate up. The direction of the coast and port-call imbalances is unclear, because ocean region
+affects both AIS reception and AIS practice. As a crude check, written down before it was run, each
+set was restricted to controls that arrived on the same coast as the convicted ship (Atlantic, Gulf
+of Mexico or Pacific). Two sets had no such control and dropped out, Evridiki and Zao Galaxy, leaving
+19 sets with 69 controls. The conditional odds ratio was 1.4 (exact 95\% CI 0.11--12.7). The point
+estimate moved towards no difference, mainly because Evridiki dropped out, and the interval widened;
+matching on coast did not reveal a hidden effect, but with this few ships it cannot rule one out.
 
 The control draw was repeated three times with independent seeds, using the same procedure. In each
 redraw 3 of the 21 convicted ships had an event, against 20 of 210, 23 of 210 and 21 of 208
 controls (9.5--11\%), and the conditional odds ratio was 1.6 (exact 95\% CI 0.28--5.8), 1.3
-(0.24--5.0) and 1.5 (0.26--5.6). The result therefore does not depend on which controls were
+(0.24--5.0) and 1.5 (0.26--5.6). In the third redraw, two sets received nine controls instead of
+ten, because only nine of the candidates sampled for them had a U.S. port visit in the window; the
+rule kept any set with at least five. The result therefore does not depend on which controls were
 drawn.
 
 \begin{table}[t]
@@ -880,7 +892,9 @@ voyage phase and region.
 \subsection{Region and Security Practice}
 Matching did not account for ocean region, which affects both satellite reception and
 security-related AIS practice, such as in the Gulf of Guinea, where Evridiki's gaps occurred. Region
-could therefore confound the comparison in either direction.
+could therefore confound the comparison in either direction. A crude restriction to controls on
+the same U.S. coast (Section~\ref{sec:robust}) did not change the conclusion, but it could not
+address where ships sailed before arriving.
 
 \subsection{Undetected Offenders among the Controls}
 Ships that discharge illegally but were never caught may be among the controls. This would make
@@ -903,7 +917,10 @@ second towards it, and all versions are reported (Table~\ref{tab:versions}). The
 was also changed from the planned bootstrap to exact conditional methods after review, because the
 bootstrap is unreliable with so few events; the bootstrap intervals are kept in
 Table~\ref{tab:versions}. The offence-period test was devised after the matched
-outcomes were known, so the three ships with events were known when it was specified. The comparison is therefore exploratory.
+outcomes were known, so the three ships with events were known when it was specified. Each
+analysis rule was committed to the public repository before its outcomes were pulled, but commit
+times are set by the author's machine and carry no independent timestamp, so they show the order
+of work without proving it. The comparison is therefore exploratory.
 
 %% ---------------------------------------------------------------------------------------
 \section{Conclusion and Future Scope}
@@ -928,7 +945,7 @@ AIS-off event, against 9.0\% of 210 matched ships (conditional odds ratio 1.7, e
 frequent during the stated discharge period as outside it, and the longest gap, 14 days in the
 mid-Atlantic, ended before the discharges began. Most cases came to light through crew reports,
 and none through AIS. By the reading rule fixed in advance this is a possible but unproven signal: the data cannot exclude
-a doubled rate, and make only effects larger than about six-fold unlikely. AIS-off events as Global Fishing Watch defines them were a weak and uncertain marker of deliberate
+a twofold effect, and make only odds ratios above about six for having any AIS-off event unlikely. AIS-off events as Global Fishing Watch defines them were a weak and uncertain marker of deliberate
 discharge in these cases, and the detection of such discharges is better served by evidence of the
 discharge itself.
 
@@ -1006,7 +1023,9 @@ the same procedure.
 
 Table~\ref{tab:order} lists the commits in the project repository that fix each rule before the
 outcomes it governs were pulled, in the order in which they were made. Each commit can be checked in
-the repository history.
+the repository history. Commit times are recorded by the author's own machine and are not
+independently timestamped, so the table documents the order of work rather than proving it to an
+outside reader; a public pre-registration would have done so.
 
 \begin{table}[h]
 \centering
@@ -1030,6 +1049,8 @@ Robustness rule & \texttt{5b6e1a9} \\
 Robustness outcomes pulled & \texttt{3fb2f9c} \\
 Review analyses rule (exact tests, balance, redraws) & \texttt{bb19af2} \\
 Review outcomes pulled & \texttt{52fdb52} \\
+Arrival-coast sensitivity rule & \texttt{f51a948} \\
+Arrival-coast sensitivity outcome & \texttt{1778b1f} \\
 \bottomrule
 \end{tabular}
 \end{table}

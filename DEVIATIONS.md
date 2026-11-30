@@ -55,3 +55,13 @@ added under the same rule, committed before the redrawn sets' outcomes were pull
 The review also found an error in the paper: it stated that both corrections (deviations 5 and 6)
 moved the result towards no difference. Deviation 5 moved it away (rate ratio 2.2 to 2.9, p 0.17 to
 0.04); deviation 6 moved it back (2.0, p 0.53). The paper now says so.
+
+## 10. Arrival-coast sensitivity check (third review)
+
+Added after a third review pointed to the arrival-coast imbalance in the balance table. The rule
+(`COAST_SENSITIVITY_RULE.md`) was committed before the check was run and uses only data already in
+the repository. Each set was restricted to controls arriving on the same U.S. coast as the convicted
+ship; Evridiki and Zao Galaxy had none and dropped out, leaving 19 sets and 69 controls. Conditional
+odds ratio 1.4 (exact 95% CI 0.11–12.7). Reported as a sensitivity check beside the main result.
+The paper also now states that commit times are set by the author's machine and show the order of
+work without independently proving it.
