@@ -1,7 +1,7 @@
 Highlights
 
-- 51 ships convicted of oily-waste offences were compiled from U.S. court bulletins
-- Arrival dates and discharge periods were fixed from the court record
-- 3 of 21 convicted ships went dark before detection, against 9.0% of matched ships
-- AIS-off events were no more frequent during discharge periods than outside them
-- Most cases came to light through crew reports, and none through AIS
+- AIS gaps were tested as an oil-discharge warning sign on court-convicted ships
+- Convicted ships went dark about as often as matched ships (14% against 9%)
+- Going dark was no more frequent during proven discharge periods
+- No case came to light through AIS; most came from crew reports
+- Evidence of the discharge itself serves enforcement better than AIS gaps

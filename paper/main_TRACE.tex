@@ -436,7 +436,7 @@ other non-fishing class, which includes the tankers. Their U.S. arrivals fell be
 sea in the window was 114.6 days for convicted ships and 114.2 days for controls. Fourteen of the
 21 cases came to light through a crew member's report to the Coast Guard, six at an inspection with
 no tip stated in the public record, and one through an oil spill seen in port; none through AIS,
-aerial or satellite surveillance (Table~\ref{tab:routes}). The convicted ships were therefore not
+aerial or satellite surveillance (Supplementary Table S2). The convicted ships were therefore not
 selected by their AIS behaviour.
 
 \subsection{What the Comparison Could Detect}
@@ -762,7 +762,7 @@ Flag: Liberia, Panama, Marshall Is. & 13 (62\%) & 91 (43\%) \\
 
 The comparison was first run on 27 ships, with arrival dates taken as the U.S. arrival nearest an
 approximate detection date. Two corrections followed, each after the outcomes of that version were known (Table~\ref{tab:versions}; details in
-\ref{app:corrections}). First, three ships whose convictions did not meet the inclusion rule were
+Supplementary Material, Section S1). First, three ships whose convictions did not meet the inclusion rule were
 removed. Second, after the author compared ten random cases with the court documents and
 found a wrong identity and two wrong dates, every ship that could enter the comparison was checked
 against the court record under the rule in Section~\ref{sec:ident}, committed before any outcome
@@ -956,7 +956,7 @@ discharge itself.
 \section*{Data Availability}
 
 The case set, with the arrival date, discharge period and detection route of each analysed ship
-and their sources, is deposited on Zenodo (\url{https://doi.org/10.5281/zenodo.24678730}). The case list with its bulletin sources,
+and their sources, is deposited on Zenodo (\url{https://doi.org/10.5281/zenodo.24678730}). Details of the corrections and the per-ship case tables are in the Supplementary Material. The case list with its bulletin sources,
 the vessel identifications, the matched sets, the analysis plan committed before the outcomes were pulled (commits listed in \ref{app:order}), the rule and per-ship evidence for
 the arrival dates, the record of the manual check, the power simulation and the code that
 reproduces every table and figure are available at
@@ -995,32 +995,6 @@ not-for-profit sectors.
 
 %% ---------------------------------------------------------------------------------------
 \appendix
-\section{Details of the Corrections}
-\label{app:corrections}
-
-First, the case summaries were read in full to prepare a manual check of a random sample of cases.
-Three ships did not meet the inclusion rule: the companies behind Nicos I.V. were convicted under
-the Oil Pollution Act and the Clean Water Act, without an APPS count; the Ocean Princess case
-concerned the burning of non-compliant fuel, an air-emissions offence; and the operator of Algoma
-Strongfield pleaded guilty to a negligent Clean Water Act violation. Removing them gave 24 sets.
-
-Second, the author compared ten randomly drawn cases with the court documents. One ship,
-Joanna, had been matched to a tanker of the same name that was in Asia when the bulk carrier
-Joanna was inspected in Louisiana, and two arrival dates did not match the court record. All
-ships that could enter the comparison were then checked against the court record under the rule
-in Section~\ref{sec:ident}, which was committed to the repository, together with the per-ship
-evidence and the readings needed to apply it, before any outcome for a changed date was pulled. Of
-the 25 ships, 13 arrival dates were confirmed (12 kept their matched sets; the reefer still had too
-few controls), 9 were moved to the
-arrival the court record describes, and 3 were dropped (Joanna; Sea Faith, whose corrected window
-begins in 2016; and Longshore, whose only U.S. arrival came 53 days after the stated discharge
-period). The moved dates were up to seven months from the dates first used; Pac Antares, for
-example, was caught at Morehead City on 29 September 2019, whereas the first version used an
-arrival at Houston five months earlier. Ships with a moved date received new matched sets, drawn by
-the same procedure.
-
-
-
 \section{Order of Work}
 \label{app:order}
 
@@ -1055,87 +1029,6 @@ Review analyses rule (exact tests, balance, redraws) & \texttt{bb19af2} & 30 Nov
 Review outcomes pulled & \texttt{52fdb52} & 30 Nov 08:41 \\
 Arrival-coast sensitivity rule & \texttt{f51a948} & 30 Nov 10:40 \\
 Arrival-coast sensitivity outcome & \texttt{1778b1f} & 30 Nov 10:40 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Supplementary Tables}
-\label{app:tables}
-
-\begin{table}[h]
-\centering
-\caption{The 22 eligible convicted ships. Class as recorded by Global Fishing Watch (other
-non-fishing includes tankers). The anchor is the start of the U.S. port visit at which the ship was
-caught, fixed from the court record; the date column gives what the record states (a day, a month,
-or only a discharge period and a federal district). Events and hours are intentional AIS-off
-events in the 180 days before the anchor; the last column counts the matched controls (of ten)
-with at least one such event.}
-\label{tab:cases}
-\footnotesize
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llllrrrrl@{}}
-\toprule
-\textbf{Ship} & \textbf{IMO} & \textbf{Class} & \textbf{Anchor} & \textbf{Court} & \textbf{Days} & \textbf{AIS-off} & \textbf{Hours} & \textbf{Controls} \\
- & & & & \textbf{record} & \textbf{at sea} & \textbf{events} & \textbf{dark} & \textbf{with event} \\
-\midrule
-Ridgebury Alexandra Z & 9439785 & Other non-fishing & 2017-09-07 & period & 88.4 & 0 & 0.0 & 3 \\
-Nave Cielo & 9301976 & Other non-fishing & 2017-12-03 & month & 106.3 & 0 & 0.0 & 1 \\
-Achilleus & 9228021 & Cargo & 2018-08-03 & day & 106.8 & 0 & 0.0 & 0 \\
-CMA CGM Amazon & 9706308 & Cargo & 2019-01-10 & day & 133.6 & 0 & 0.0 & 1 \\
-Zao Galaxy & 9566150 & Other non-fishing & 2019-02-11 & day & 118.3 & 0 & 0.0 & 2 \\
-Nederland Reefer & 9015199 & Carrier (reefer) & 2019-02-21 & day & \multicolumn{4}{l}{Excluded: fewer than five controls} \\
-Evridiki & 9318137 & Other non-fishing & 2019-03-10 & day & 151.3 & 4 & 152.4 & 1 \\
-Topaz Express & 9552800 & Other non-fishing & 2019-07-08 & period & 135.8 & 0 & 0.0 & 2 \\
-Pac Antares & 9262962 & Cargo & 2019-09-30 & day & 112.6 & 0 & 0.0 & 0 \\
-Kota Harum & 9238636 & Cargo & 2019-10-02 & month & 132.3 & 0 & 0.0 & 1 \\
-Diamond Queen & 9642136 & Cargo & 2020-05-20 & day & 114.6 & 0 & 0.0 & 1 \\
-Protefs & 9286633 & Cargo & 2020-06-09 & day & 123.4 & 0 & 0.0 & 0 \\
-Gannet Bulker & 9441300 & Cargo & 2021-03-13 & day & 133.0 & 0 & 0.0 & 2 \\
-Clipper Saturn & 9699517 & Other non-fishing & 2021-10-28 & day & 90.5 & 0 & 0.0 & 0 \\
-Galissas & 9397781 & Other non-fishing & 2022-02-20 & day & 73.4 & 0 & 0.0 & 1 \\
-Donald & 9273791 & Cargo & 2022-05-30 & day & 96.6 & 0 & 0.0 & 0 \\
-Swift Winchester & 9470909 & Other non-fishing & 2022-09-03 & day & 124.6 & 0 & 0.0 & 0 \\
-Kriti Ruby & 9391282 & Other non-fishing & 2022-09-14 & month & 121.3 & 1 & 345.4 & 0 \\
-PS Dream & 9358307 & Other non-fishing & 2023-01-26 & day & 128.1 & 0 & 0.0 & 2 \\
-Good Heart & 9669380 & Cargo & 2023-04-29 & day & 87.7 & 1 & 18.1 & 1 \\
-Suhar & 8509399 & Cargo & 2023-08-26 & day & 89.8 & 0 & 0.0 & 1 \\
-MSC Samira III & 9434462 & Cargo & 2025-01-09 & month & 74.1 & 0 & 0.0 & 0 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{How each of the 21 analysed cases came to light, and the discharge period stated in the
-court record. Sources are listed in the released case set.}
-\label{tab:routes}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lll@{}}
-\toprule
-\textbf{Ship} & \textbf{Came to light through} & \textbf{Discharge period} \\
-\midrule
-Protefs & Crew report & Apr 2020--Jun 2020 \\
-Topaz Express & Crew report & May 2019--Jul 2019 \\
-Diamond Queen & Crew report & Apr 2019--May 2020 \\
-Pac Antares & Crew report & Apr 2019--Sep 2019 \\
-Kota Harum & Spill seen in port & Not stated \\
-Achilleus & Crew report & Apr 2017--Aug 2018 \\
-Evridiki & Inspection (no tip stated) & Dec 2018--Mar 2019 \\
-Zao Galaxy & Crew report & Not stated \\
-Nave Cielo & Crew report & Not stated \\
-Ridgebury Alexandra Z & Crew report & Jun 2017--Sep 2017 \\
-Gannet Bulker & Crew report & 13 Mar 2021 \\
-Clipper Saturn & Crew report & 27 Sep--1 Oct 2021 \\
-Galissas & Inspection (no tip stated) & Nov 2021--Feb 2022 \\
-Kriti Ruby & Inspection (no tip stated) & May 2022--Sep 2022 \\
-Swift Winchester & Crew report & Feb 2022--Aug 2022 \\
-Good Heart & Crew report & Apr 2023 \\
-Suhar & Inspection (no tip stated) & Not stated \\
-CMA CGM Amazon & Inspection (no tip stated) & Jul 2018--Jan 2019 \\
-Donald & Crew report & Not stated \\
-PS Dream & Crew report & 11 Jan--13 Jan 2023 \\
-MSC Samira III & Inspection (no tip stated) & Jun 2024--Jan 2025 \\
 \bottomrule
 \end{tabular}
 \end{table}
