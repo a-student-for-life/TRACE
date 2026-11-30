@@ -65,3 +65,8 @@ ship; Evridiki and Zao Galaxy had none and dropped out, leaving 19 sets and 69 c
 odds ratio 1.4 (exact 95% CI 0.11–12.7). Reported as a sensitivity check beside the main result.
 The paper also now states that commit times are set by the author's machine and show the order of
 work without independently proving it.
+
+Note on 10: the coast check as written dropped only sets with no same-coast control, which relaxes
+the design's minimum of five controls per set. Applying that minimum leaves six sets, 41 controls and
+no convicted ship with an AIS-off event, so the check cannot be estimated under the full rule. The
+paper states both.
