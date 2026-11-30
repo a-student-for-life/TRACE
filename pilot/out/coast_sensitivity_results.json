@@ -1,0 +1,40 @@
+{
+ "sets_kept": 19,
+ "controls_kept": 69,
+ "dropped": [
+  {
+   "set": "EVRIDIKI",
+   "coast": "Atlantic",
+   "case_events": 4
+  },
+  {
+   "set": "ZAO GALAXY",
+   "coast": "Pacific",
+   "case_events": 0
+  }
+ ],
+ "binary": {
+  "cond_odds_ratio": 1.39,
+  "exact_ci95": [
+   0.11,
+   12.73
+  ],
+  "exact_p": 1.0
+ },
+ "rate": {
+  "sets": 19,
+  "case_events": 2,
+  "strata_with_events": 5,
+  "cond_rate_ratio": 1.26,
+  "exact_ci95": [
+   0.11,
+   8.15
+  ],
+  "exact_p": 1.0,
+  "mean_rate_cases": 0.031,
+  "mean_rate_controls": 0.0226,
+  "mean_rate_ratio": 1.37,
+  "controls_any": "5/69",
+  "cases_any": "2/19"
+ }
+}
